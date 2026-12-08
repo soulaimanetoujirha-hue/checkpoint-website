@@ -30,6 +30,11 @@ body{
     justify-content: center;
     gap: 24px;
 }
+.progress{
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
 .hero-cat {
     display: flex;
     justify-content: center;
@@ -78,3 +83,4 @@ body{
     background-color: var(--orange);
     color: var(--bg);
 }
+
