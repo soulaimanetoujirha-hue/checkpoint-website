@@ -5,7 +5,7 @@
     --bg: #071b2b;
     --teal: #167D8D;
     --light: #B9E4E8;
-    --orange: #F5A623; /* the cat's eyes */
+    --orange: #F5A623;
 }
 
 *{
@@ -17,7 +17,13 @@ body{
     background: var(--bg);
     color: var(--light);
 }
-main {
+.main1 {
+    padding: 40px 50px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+.main2 {
     padding: 40px 50px;
     display: flex;
     flex-direction: column;
@@ -61,4 +67,8 @@ main {
 .explore:hover .explore-arrow {
     background-color: var(--orange);
     color: var(--bg);
+}
+.cat{
+    width: 100%;
+    height: auto;
 }
