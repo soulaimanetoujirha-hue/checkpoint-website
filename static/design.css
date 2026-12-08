@@ -1,8 +1,29 @@
+:root {
+    --font-title: 'Geist', sans-serif;
+    --font-text: 'Geist Mono', monospace;
+}
+
 *{
     margin: 0; padding: 0; box-sizing: border-box;
 }
 
 body{
-    font-family: 'Poppins', sans-serif;
-    background: #f5f5f5;
+    font-family: var(--font-text);
+    background: #edab32;
+}
+.madeby {
+    font-family: var(--font-text);
+    font-size: 1rem;
+    color: #141313;
+    position: absolute;
+    left: 50px;
+    top: 50px;
+}
+.Title {
+    font-family: var(--font-title);
+    font-size: 5rem;
+    color: #141313;
+    position: absolute;
+    left: 50px;
+    top: 150px;
 }
