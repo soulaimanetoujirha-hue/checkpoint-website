@@ -1,6 +1,11 @@
 :root {
     --font-title: 'Geist', sans-serif;
     --font-text: 'Geist Mono', monospace;
+
+    --bg: #071b2b;
+    --teal: #167D8D;
+    --light: #B9E4E8;
+    --orange: #F5A623; /* the cat's eyes */
 }
 
 *{
@@ -9,7 +14,8 @@
 
 body{
     font-family: var(--font-text);
-    background: #071b2b;
+    background: var(--bg);
+    color: var(--light);
 }
 main {
     padding: 40px 50px;
@@ -18,40 +24,41 @@ main {
     gap: 24px;
 }
 .madeby {
-    font-family: var(--font-text);
     font-size: 1rem;
-    color: #167D8D;
+    color: var(--light);
+    border: 1px solid var(--teal);
+    padding: 10px;
+    width: fit-content;
 }
 .madeby span {
-    color: #B9E4E8;
-}
-.madeby-container {
-    width: 230px;
-    height: 80px;
-    border: 1px solid #167D8D;
+    color: var(--orange);
 }
 .Title {
     font-family: var(--font-title);
     font-size: 5rem;
-    color: #167D8D;
+    line-height: 1;
+    color: var(--teal);
 }
 .under-title {
-    font-family: var(--font-text);
     font-size: 1rem;
-    color: #B9E4E8;
 }
-.explore-text {
-    font-family: var(--font-text);
+.explore {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: fit-content;
     font-size: 1rem;
-    color: #B9E4E8;
+    color: var(--light);
+    text-decoration: none;
 }
-.explore-button {
-    font-family: var(--font-text);
-    font-size: 1rem;
-    color: #B9E4E8;
-    background-color: transparent;
-    border: 1px solid #B9E4E8;
+.explore-arrow {
+    border: 1px solid var(--orange);
+    color: var(--orange);
     border-radius: 30px;
     padding: 10px 20px;
-    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.explore:hover .explore-arrow {
+    background-color: var(--orange);
+    color: var(--bg);
 }
