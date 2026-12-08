@@ -17,17 +17,27 @@ body{
     background: var(--bg);
     color: var(--light);
 }
-.main1 {
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100vh;
+    overflow: hidden;
+}
+.hero-text {
     padding: 40px 50px;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 24px;
 }
-.main2 {
-    padding: 40px 50px;
+.hero-cat {
     display: flex;
-    flex-direction: column;
-    gap: 24px;
+    justify-content: center;
+    align-items: flex-end;
+}
+.cat {
+    height: 90vh;
+    width: auto;
 }
 .madeby {
     font-size: 1rem;
@@ -67,8 +77,4 @@ body{
 .explore:hover .explore-arrow {
     background-color: var(--orange);
     color: var(--bg);
-}
-.cat{
-    width: 100%;
-    height: auto;
 }
