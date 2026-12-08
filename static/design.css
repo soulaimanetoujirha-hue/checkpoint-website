@@ -9,21 +9,61 @@
 
 body{
     font-family: var(--font-text);
-    background: #edab32;
+    background: #071b2b;
 }
 .madeby {
     font-family: var(--font-text);
     font-size: 1rem;
-    color: #141313;
+    color: #167D8D;
     position: absolute;
     left: 50px;
     top: 50px;
 }
+.madeby span {
+    color: #B9E4E8;
+}
+.madeby-container {
+    width: 230px;
+    height: 80px;
+    border: 1px solid #167D8D;
+    position: absolute;
+    left: 40px;
+    top: 40px;
+}
 .Title {
     font-family: var(--font-title);
     font-size: 5rem;
-    color: #141313;
+    color: #167D8D;
     position: absolute;
     left: 50px;
     top: 150px;
+}
+.under-title {
+    font-family: var(--font-text);
+    font-size: 1rem;
+    color: #B9E4E8;
+    position: absolute;
+    left: 50px;
+    top: 400px;
+}
+.explore-text {
+    font-family: var(--font-text);
+    font-size: 1rem;
+    color: #B9E4E8;
+    position: absolute;
+    left: 50px;
+    top: 470px;
+}
+.explore-button {
+    font-family: var(--font-text);
+    font-size: 1rem;
+    color: #B9E4E8;
+    position: absolute;
+    left: 230px;
+    top: 460px;
+    background-color: transparent;
+    border: 1px solid #B9E4E8;
+    border-radius: 30px;
+    padding: 10px 20px;
+    cursor: pointer;
 }
