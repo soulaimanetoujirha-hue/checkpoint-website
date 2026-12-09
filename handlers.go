@@ -34,7 +34,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		Reach:  2,
 		Level:  10,
 	}
-	if err := tmpl.Execute(w, "layout", data); err != nil {
+	if err := tmpl.ExecuteTemplate(w, "layout", data); err != nil {
 		log.Println("Error executing template:", err)
 	}
 }
