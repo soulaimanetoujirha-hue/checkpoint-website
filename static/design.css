@@ -19,7 +19,7 @@ body{
 }
 .hero {
     display: grid;
-    grid-template-columns: 1fr auto 1fr; /* text | progress | cat */
+    grid-template-columns: 1fr auto 1fr; 
     height: 100vh;
     overflow: hidden;
 }
@@ -102,33 +102,13 @@ body{
     align-items: center;
     gap: 12px;
 }
-.flame {
-    width: 40px;
-    color: var(--teal);
-    fill: currentColor;
-    stroke: currentColor;
-    stroke-width: 2;
-    fill-opacity: 0.3;
-}
-.flame path {
-    stroke: currentColor;
-    stroke-width: 2.5;
-    stroke-linejoin: round;
-}
-.flame-outer { fill: currentColor; fill-opacity: 0.25; }
-.flame-inner { fill: currentColor; fill-opacity: 0.6;
-    transform-origin: center 80%;
-    animation: glow 1.6s ease-in-out infinite;
-}
-
-.progress-solved:hover .flame { color: var(--orange); }
-
-@keyframes flicker {
-    0%, 100% { transform: rotate(0deg) scale(1); }
-    30%      { transform: rotate(-4deg) scale(1.05); }
-    60%      { transform: rotate(3deg) scale(0.97); }
-}
-@keyframes glow {
-    0%, 100% { transform: scale(1); }
-    50%      { transform: scale(0.85); }
+.progress{
+    height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 40px;
+    border: 1px solid var(--teal);
+    position: relative;
+    top: 41%;
 }
