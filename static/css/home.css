@@ -81,6 +81,10 @@ body{
     -webkit-user-select: none;
     cursor: default;
 }
+.typing-wrapper span{
+    display: block;
+    min-height: 1em;
+}
 .under-title {
     font-size: 1rem;
 }

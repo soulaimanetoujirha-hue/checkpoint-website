@@ -14,5 +14,5 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "405 Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	http.ServeFile(w, r, "static/index.html")
+	http.ServeFile(w, r, "templates/home.html")
 }
