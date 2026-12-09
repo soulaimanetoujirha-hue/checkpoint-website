@@ -1,25 +1,3 @@
-:root {
-    --font-title: 'Geist', sans-serif;
-    --font-text: 'Geist Mono', monospace;
-
-    --bg: #071b2b;
-    --teal: #167D8D;
-    --light: #B9E4E8;
-    --orange: #F5A623;
-}
-
-*{
-    margin: 0; padding: 0; box-sizing: border-box;
-}
-html {
-    font-size: clamp(16px, 1.1vw, 24px);
-}
-
-body{
-    font-family: var(--font-text);
-    background: var(--bg);
-    color: var(--light);
-}
 .hero {
         max-width: 1600px;
     margin: 0 auto;
