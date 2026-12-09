@@ -29,12 +29,7 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
 		return
 	}
-	tmpl, err = tmpl.ParseFiles("templates/layout.html", "templates/exercices.html")
-	if err != nil {
-		log.Println("template parse error:", err)
-		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
-		return
-	}
+
 	data := homeData{
 		Solved: 10,
 		Total:  64,
@@ -42,6 +37,25 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		Level:  10,
 	}
 	if err := tmpl.ExecuteTemplate(w, "layout", data); err != nil {
+		log.Println("Error executing template:", err)
+	}
+}
+func exercisesHandler(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Path != "/exercises" {
+		http.Error(w, "404 Not Found", http.StatusNotFound)
+		return
+	}
+	if r.Method != http.MethodGet {
+		http.Error(w, "405 Method Not Allowed", http.StatusMethodNotAllowed)
+		return
+	}
+	tmpl, err := template.ParseFiles("templates/layout.html", "templates/exercises.html")
+	if err != nil {
+		log.Println("template parse error:", err)
+		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
+		return
+	}
+	if err := tmpl.ExecuteTemplate(w, "layout", nil); err != nil {
 		log.Println("Error executing template:", err)
 	}
 }

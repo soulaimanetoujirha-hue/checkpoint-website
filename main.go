@@ -11,6 +11,7 @@ func main() {
 	http.Handle("/static/", http.StripPrefix("/static/",
 		http.FileServer(http.Dir("static"))))
 	http.HandleFunc("/", homeHandler)
+	http.HandleFunc("/exercises", exercisesHandler)
 
 	log.Printf("Server running on http://localhost%s", port)
 	if err := http.ListenAndServe(port, nil); err != nil {
