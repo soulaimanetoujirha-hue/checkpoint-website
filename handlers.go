@@ -23,8 +23,9 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "405 Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	tmpl, err := template.ParseFiles("templates/layout.html", "templates/home.html")
+	tmpl, err := template.ParseFiles("templates/layout.html", "templates/home.html", "templates/exercices.html")
 	if err != nil {
+		log.Println("template parse error:", err)
 		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
 		return
 	}
