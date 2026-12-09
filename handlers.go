@@ -2,12 +2,15 @@ package main
 
 import (
 	"html/template"
+	"log"
 	"net/http"
 )
 
 type homeData struct {
 	Solved int
 	Total  int
+	Reach  int
+	Level  int
 }
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
@@ -28,9 +31,10 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	data := homeData{
 		Solved: 10,
 		Total:  64,
+		Reach:  2,
+		Level:  10,
 	}
-	tmpl.Execute(w, data)
 	if err := tmpl.Execute(w, data); err != nil {
-		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
+		log.Println("Error executing template:", err)
 	}
 }
