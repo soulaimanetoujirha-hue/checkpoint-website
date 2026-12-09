@@ -2,7 +2,13 @@ package main
 
 import (
 	"net/http"
+	"html/template"
 )
+
+type homeData struct{
+	Solved int
+	Total int
+}
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/" {
@@ -14,5 +20,9 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "405 Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
-	http.ServeFile(w, r, "templates/home.html")
+	template.ParseFiles("templates/home.html")
+	if err!=""{
+		http.Error(w, "404 Not Found", http.StatusNotFound)
+	}
+	tmpl.Execute(w, data)
 }
