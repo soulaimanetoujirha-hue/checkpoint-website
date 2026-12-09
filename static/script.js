@@ -20,12 +20,14 @@ link.addEventListener("click", (event) => {
 });
 
 
-const phrases = [
+const phrases1 = [
   "Checkpoint",
+];
+const phrases2 = [
   "website",
 ];
-
-const target = document.getElementById("typed-text");
+const target1 = document.getElementById("typed-text1");
+const target2 = document.getElementById("typed-text2");
 const typingSpeed = 90;
 const deletingSpeed = 50;
 const pauseAfterType = 1200;
@@ -35,14 +37,14 @@ let charIndex = 0;
 let isDeleting = false;
 
 function typeLoop() {
-  const currentPhrase = phrases[phraseIndex];
+  const currentPhrase = phrases1[phraseIndex];
 
   if (isDeleting) {
     charIndex--;
-    target.textContent = currentPhrase.slice(0, charIndex);
+    target1.textContent = currentPhrase.slice(0, charIndex);
   } else {
     charIndex++;
-    target.textContent = currentPhrase.slice(0, charIndex);
+    target1.textContent = currentPhrase.slice(0, charIndex);
   }
 
   let delay = isDeleting ? deletingSpeed : typingSpeed;
@@ -52,11 +54,34 @@ function typeLoop() {
     delay = pauseAfterType;
   } else if (isDeleting && charIndex === 0) {
     isDeleting = false;
-    phraseIndex = (phraseIndex + 1) % phrases.length;
+    phraseIndex = (phraseIndex + 1) % phrases1.length;
     delay = 300;
   }
 
   setTimeout(typeLoop, delay);
 }
+function typeLoop() {
+  const currentPhrase = phrases2[phraseIndex];
 
+  if (isDeleting) {
+    charIndex--;
+    target2.textContent = currentPhrase.slice(0, charIndex);
+  } else {
+    charIndex++;
+    target2.textContent = currentPhrase.slice(0, charIndex);
+  }
+
+  let delay = isDeleting ? deletingSpeed : typingSpeed;
+
+  if (!isDeleting && charIndex === currentPhrase.length) {
+    isDeleting = true;
+    delay = pauseAfterType;
+  } else if (isDeleting && charIndex === 0) {
+    isDeleting = false;
+    phraseIndex = (phraseIndex + 1) % phrases2.length;
+    delay = 300;
+  }
+
+  setTimeout(typeLoop, delay);
+}
 typeLoop();

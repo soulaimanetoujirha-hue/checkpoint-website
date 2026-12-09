@@ -78,19 +78,8 @@ body{
     line-height: 1;
     color: var(--teal);
     user-select: none;
-  -webkit-user-select: none;
-  cursor: default;
-}
-.cursor {
-  display: inline-block;
-  margin-left: 2px;
-  animation: blink 0.8s steps(1) infinite;
-}
-
-@keyframes blink {
-  50% {
-    opacity: 0;
-  }
+    -webkit-user-select: none;
+    cursor: default;
 }
 .under-title {
     font-size: 1rem;
