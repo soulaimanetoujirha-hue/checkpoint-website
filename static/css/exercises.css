@@ -38,3 +38,13 @@ body{
     font-weight: 800;
     color: var(--orange);
 }
+.deck-scroll {
+    height: calc(var(--count) * 100vh);
+}
+.deck-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: grid;
+    place-items: center;
+}
