@@ -3,11 +3,13 @@
 {{end}}
 {{define "content"}}
     <main class="Levels">
-        {{range .Levels}}
-            <section class="exercisesCard">
-                    <img class="CardImage" src="/static/images/exerCard.png">
-                    <p class="levelsCard">Level: {{.Number}}</p>
+        <div class="deck">
+        {{range $i, $level := .Levels}}
+            <section class="exercisesCard" style="--i: {{$i}}">
+                    <img class="CardImage" src="/static/images/exerCard.png" alt="Level card">
+                    <p class="levelsCard">Level: {{$level.Number}}</p>
             </section>
         {{end}}
+        </div>
     </main>
 {{end}}

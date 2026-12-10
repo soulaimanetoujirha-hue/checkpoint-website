@@ -9,9 +9,20 @@ body{
     display: grid;
     place-items: center;
 }
+.deck{
+    position : relative;
+    width : min(800px, 80%);
+    aspect-ratio: 2675 / 1334;
+}
 .exercisesCard{
-    width: min(800px, 80%);
-    position: relative;
+    position: absolute;
+    inset: 0;
+    z-index: calc(100 - var(--i));
+    transform: translate(
+        calc(min(var(--i), 3) * 16px),
+        calc(min(var(--i), 3) * -16px)
+    );
+    filter: brightness(calc(1 - min(var(--i), 3) * 0.2));
 }
 .CardImage {
     width: 100%;
@@ -26,5 +37,4 @@ body{
     font-size: 2rem;
     font-weight: 800;
     color: var(--orange);
-    text-align: center;
 }
