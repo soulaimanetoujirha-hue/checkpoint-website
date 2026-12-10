@@ -2,7 +2,12 @@
         <link rel="stylesheet" href="/static/css/exercises.css">
 {{end}}
 {{define "content"}}
-    <main class="idk">
-
+    <main class="Levels">
+        {{range .Levels}}
+            <section class="exercisesCard">
+                    <img class="CardImage" src="/static/images/exerCard.png">
+                    <p class="levelsCard">Level: {{.Number}}</p>
+            </section>
+        {{end}}
     </main>
 {{end}}

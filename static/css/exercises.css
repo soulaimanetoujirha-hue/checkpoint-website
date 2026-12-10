@@ -1,5 +1,30 @@
 body{
     font-family: var(--font-text);
-    background: var(--orange);
+    background: var(--bg);
     color: var(--light);
+}
+
+.Levels {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+}
+.exercisesCard{
+    width: min(800px, 80%);
+    position: relative;
+}
+.CardImage {
+    width: 100%;
+    display: block;
+}
+.levelsCard {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: var(--font-title);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--orange);
+    text-align: center;
 }

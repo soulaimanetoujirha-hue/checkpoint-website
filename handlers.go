@@ -40,6 +40,14 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		log.Println("Error executing template:", err)
 	}
 }
+
+type Level struct {
+	Number int
+}
+type exercisesData struct {
+	Levels []Level
+}
+
 func exercisesHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/exercises" {
 		http.Error(w, "404 Not Found", http.StatusNotFound)
@@ -55,7 +63,21 @@ func exercisesHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
 		return
 	}
-	if err := tmpl.ExecuteTemplate(w, "layout", nil); err != nil {
+	data := exercisesData{
+		Levels: []Level{
+			{Number: 1},
+			{Number: 2},
+			{Number: 3},
+			{Number: 4},
+			{Number: 5},
+			{Number: 6},
+			{Number: 7},
+			{Number: 8},
+			{Number: 9},
+			{Number: 10},
+		},
+	}
+	if err := tmpl.ExecuteTemplate(w, "layout", data); err != nil {
 		log.Println("Error executing template:", err)
 	}
 }
