@@ -11,6 +11,9 @@
                     <section class="exercisesCard" style="--i: {{$i}}">
                             <img class="CardImage" src="/static/images/exerCard.png" alt="Level card">
                             <p class="levelsCard">Level: {{$level.Number}}</p>
+                            {{range $j, $exercise := $level.Exercises}}
+                                <p class="exerciseName">{{$exercise.Name}}</p>
+                            {{end}}
                     </section>
                 {{end}}
                 </div>
