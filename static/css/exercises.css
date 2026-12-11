@@ -21,8 +21,12 @@ body{
     transform: translate(
         calc(min(var(--i), 3) * 16px),
         calc(min(var(--i), 3) * -16px)
+    ) translate(
+        calc(var(--gone,0) * 100vw),
+        calc(var(--gone,0) * 40vh)
     );
     filter: brightness(calc(1 - min(var(--i), 3) * 0.2));
+    opacity: calc(1 - var(--gone, 0));
 }
 .CardImage {
     width: 100%;
