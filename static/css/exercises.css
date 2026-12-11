@@ -25,7 +25,7 @@ body{
         calc(var(--gone,0) * 100vw),
         calc(var(--gone,0) * -40vh)
     );
-    filter: brightness(calc(1 - min(var(--gone), 3) * 0.2));
+    filter: brightness(calc(1 - min(var(--depth, var(--i)), 2) * 0.2));
     opacity: calc(1 - var(--gone, 0));
 }
 .CardImage {
