@@ -6,7 +6,8 @@ body {
 
 .deck {
     position: relative;
-    transform-style: preserve-3d;
+    width: min(520px, 44vw);
+    perspective: 1600px;
     aspect-ratio: 3209 / 2830;
 }
 
@@ -15,10 +16,11 @@ body {
     inset: 0;
     z-index: var(--z);
     transform-origin: 50% 68.75%;
-    transform:
-        translateX(calc(var(--d, 0) * 30%))
-        rotateY(calc(-50deg + max(0, 1 - var(--a, 0)) * 35deg))
-        translateZ(calc(max(0, 1 - var(--a, 0)) * 120px));
+   transform:
+    translate(calc(var(--x, 0) * 1%), calc(var(--y, 0) * 1%))
+    rotateY(calc((1 - max(0, 1 - var(--a, 0))) * -24deg))
+    translateZ(calc(max(0, 1 - var(--a, 0)) * 120px))
+    rotateZ(calc(var(--tilt, 0) * 1deg));
     opacity: calc(1 - clamp(0, (var(--a, 0) - 2) / 2, 1));
 }
 
@@ -142,5 +144,4 @@ body {
     width: 100%;
     display: grid;
     place-items: center;
-    perspective: 1800px;
 }
