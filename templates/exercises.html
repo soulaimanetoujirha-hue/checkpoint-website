@@ -3,23 +3,57 @@
         <script src="/static/js/exercises.js" defer></script>
 {{end}}
 {{define "content"}}
+    <!-- The back-folder shape, defined ONCE. Every folder cuts its art with it: clip-path="url(#backShape)" -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+        <defs>
+            <clipPath id="backShape">
+                <path d="M3335 1684C3335 1753.04 3279.04 1809 3210 1809H251C181.964 1809 126 1753.04 126 1684V375C126 305.964 181.964 250 251 250H1395.19C1395.65 250 1396.08 250.225 1396.34 250.602C1396.91 251.404 1398.1 251.404 1398.66 250.602L1509.25 93.1544C1532.65 59.8333 1570.82 40 1611.54 40H3210C3279.04 40 3335 95.9644 3335 165V1684Z"/>
+            </clipPath>
+        </defs>
+    </svg>
+
     <main class="Levels">
         <section class="deck-scroll" style="--count: {{len .Levels}}">
             <div class="deck-sticky">
                 <div class="deck">
                 {{range $i, $level := .Levels}}
                     <section class="exercisesCard" style="--i: {{$i}}">
-                            <img class="CardImage" src="/static/images/exerCard.png" alt="Level card">
-                            <p class="levelsCard">Level: {{$level.Number}}</p>
-                            {{range $exercise := $level.Exercises}}
-                                <ul>
-                                    <li class="exerciseName">{{$exercise.Name}}</li>
+                        <div class="folder-body">
+
+                            <!-- 1. back plate: the art, cut into the back-folder shape -->
+                            <svg class="back" viewBox="126 40 3209 1769" preserveAspectRatio="none" aria-hidden="true">
+                                <image href="/static/images/art.webp" x="126" y="40" width="3209" height="1769"
+                                       preserveAspectRatio="none" clip-path="url(#backShape)"/>
+                            </svg>
+
+                            <!-- 2. progress card: inside the folder, will rise out later -->
+                            <div class="progress-card">
+                                <p class="pc-level">Level: {{printf "%02d" $level.Number}}</p>
+                                <span class="pc-open">→</span>
+                                <p class="pc-percent">70%</p>
+                            </div>
+
+                            <!-- 3. glass: empty, CSS will blur what's behind it -->
+                            <div class="glass"></div>
+
+                            <!-- 4. pocket: your front-folder export (white tint + outline) -->
+                            <img class="pocket" src="/static/images/front-folder.svg" alt="">
+
+                            <!-- 5. text on top -->
+                            <div class="label">
+                                <p class="levelsCard">Level: {{printf "%02d" $level.Number}}</p>
+                                <ul class="names">
+                                    {{range $j, $exercise := $level.Exercises}}
+                                        {{if lt $j 5}}<li class="exerciseName">{{$exercise.Name}}</li>{{end}}
+                                    {{else}}
+                                        <li class="soon">coming soon</li>
+                                    {{end}}
                                 </ul>
-                            {{else}}
-                               <ul>
-                                    <li class="exerciseName">coming soon</li>
-                                </ul>
-                            {{end}}
+                                {{if gt (len $level.Exercises) 5}}<p class="more">see more...</p>{{end}}
+                                <p class="big">{{printf "%02d" $level.Number}}</p>
+                            </div>
+
+                        </div>
                     </section>
                 {{end}}
                 </div>
