@@ -1,0 +1,17 @@
+<svg width="3209" height="1473" viewBox="0 0 3209 1473" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g opacity="0.8">
+<use xlink:href="#stroke0_79_231" fill="#1C3D52"/>
+<mask id="stroke1_79_231" fill="white">
+<use xlink:href="#stroke0_79_231"/>
+</mask>
+<path d="M3084 0H125C55.9644 0 0 55.9644 0 125V1348C0 1417.04 55.9644 1473 125 1473H3084C3153.04 1473 3209 1417.04 3209 1348V125C3209 55.9644 3153.04 0 3084 0Z" stroke-width="16" stroke="url(#paint0_linear_79_231)" mask="url(#stroke1_79_231)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_79_231" x1="1604.5" y1="0" x2="1604.5" y2="1473" gradientUnits="userSpaceOnUse">
+<stop stop-color="white" stop-opacity="0.82"/>
+<stop offset="0.46" stop-color="white" stop-opacity="0.43"/>
+<stop offset="1" stop-color="white" stop-opacity="0.83"/>
+</linearGradient>
+<path id="stroke0_79_231" d="M3209 1348C3209 1417.04 3153.04 1473 3084 1473H125C55.9644 1473 0 1417.04 0 1348V125C0 55.9644 55.9644 0 125 0H3084C3153.04 0 3209 55.9644 3209 125V1348Z"/>
+</defs>
+</svg>
