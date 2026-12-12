@@ -45,10 +45,8 @@ type exercisesData struct {
 	Levels []Level
 }
 
-// levels holds every level from data/levels.json. It is filled once in main().
 var levels []Level
 
-// demoSolved is fake progress until students can sign up: level number -> exercises solved.
 var demoSolved = map[int]int{0: 5, 1: 4, 2: 7, 3: 3, 4: 1}
 
 func exercisesHandler(w http.ResponseWriter, r *http.Request) {
@@ -66,7 +64,6 @@ func exercisesHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
 		return
 	}
-	// a copy of the levels, so the fake progress never changes the shared list
 	pageLevels := make([]Level, len(levels))
 	copy(pageLevels, levels)
 	for i := range pageLevels {
