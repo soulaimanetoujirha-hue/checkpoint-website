@@ -1,56 +1,96 @@
-body{
+body {
     font-family: var(--font-text);
     background: var(--bg);
     color: var(--light);
 }
 
-.deck{
-    position : relative;
-    width : min(800px, 80%);
+.deck {
+    position: relative;
+    width: min(800px, 80%);
     aspect-ratio: 3209 /1769;
 }
-.exercisesCard{
+
+.exercisesCard {
     position: absolute;
     inset: 0;
     z-index: calc(100 - var(--i));
-    transform: translate(
-        calc(min(var(--depth, var(--i)), 3) * 16px),
-        calc(min(var(--depth, var(--i)), 3) * -16px)
-    ) translate(
-        calc(var(--gone,0) * 100vw),
-        calc(var(--gone,0) * -40vh)
-    );
+    transform: translate(calc(min(var(--depth, var(--i)), 3) * 16px),
+            calc(min(var(--depth, var(--i)), 3) * -16px)) translate(calc(var(--gone, 0) * 100vw),
+            calc(var(--gone, 0) * -40vh));
     filter: brightness(calc(1 - min(var(--depth, var(--i)), 2) * 0.2));
     opacity: calc(1 - var(--gone, 0));
 }
-.folder-body{
+
+.folder-body {
     position: relative;
     width: 100%;
     aspect-ratio: 3209 /1769;
+    container-type: inline-size;
 }
-.back{
+
+.back {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
 }
+
 .progress-card,
 .glass,
 .pocket {
-    position:absolute;
+    position: absolute;
     bottom: 0;
     left: 0;
     width: 100%;
     height: 83.27%;
 }
-.glass{
+.progress-card p,
+.progress-card span {
+    position: absolute;
+    margin: 0;
+}
+.pc-level {
+    top: 9%;
+    left: 6%;
+    font-family: var(--font-title);
+    font-size: 3.8cqw;
+    color: #fff;
+}
+.pc-open {
+    top: 7%;
+    right: 6%;
+    font-size: 4.5cqw;
+    color: var(--orange);
+}
+.pc-percent {
+    top: 26%;
+    left: 6%;
+    font-family: var(--font-title);
+    font-size: 15cqw;
+    line-height: 1;
+    color: var(--orange);
+}
+
+.progress-card {
+    background: url("/static/images/progress-card.svg") center / 100% 100% no-repeat;
+     opacity: 0;
+    transform: translateY(0);
+    transition: transform 0.5s ease, opacity 0.3s ease;
+}
+
+.exercisesCard:hover .progress-card {
+    opacity: 1;
+    transform: translateY(-58%);
+}
+.glass {
     backdrop-filter: blur(16px);
     mask-image: url("/static/images/pocket-mask.svg");
-mask-size: 100% 100%;
-mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
 }
-.label{
-    position:absolute;
+
+.label {
+    position: absolute;
     inset: 0;
 }
 
@@ -58,31 +98,39 @@ mask-repeat: no-repeat;
     position: absolute;
     top: 23%;
     left: 6%;
-    transform: translate(-50%, -50%);
     font-family: var(--font-title);
     font-size: 4.6cqw;
     font-weight: 800;
     color: var(--orange);
 }
-.label .name{
+
+.label .names {
+    position: absolute;
     left: 6%;
     top: 37%;
     font-size: 2.9cqw;
+    list-style: none;
 }
-.label .more{
+
+.label .more {
+    position: absolute;
     left: 6%;
     top: 80%;
     font-size: 2.6cqw;
 }
-.label .big{
+
+.label .big {
+    position: absolute;
     right: 4%;
-    top: 7%;
+    bottom: 7%;
     font-size: 22cqw;
 }
+
 .deck-scroll {
     height: calc(var(--count) * 100vh);
     width: 100%;
 }
+
 .deck-sticky {
     position: sticky;
     overflow: hidden;
