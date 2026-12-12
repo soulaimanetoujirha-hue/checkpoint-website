@@ -56,13 +56,28 @@ mask-repeat: no-repeat;
 
 .levelsCard {
     position: absolute;
-    top: 50%;
-    left: 50%;
+    top: 23%;
+    left: 6%;
     transform: translate(-50%, -50%);
     font-family: var(--font-title);
-    font-size: 2rem;
+    font-size: 4.6cqw;
     font-weight: 800;
     color: var(--orange);
+}
+.label .name{
+    left: 6%;
+    top: 37%;
+    font-size: 2.9cqw;
+}
+.label .more{
+    left: 6%;
+    top: 80%;
+    font-size: 2.6cqw;
+}
+.label .big{
+    right: 4%;
+    top: 7%;
+    font-size: 22cqw;
 }
 .deck-scroll {
     height: calc(var(--count) * 100vh);
