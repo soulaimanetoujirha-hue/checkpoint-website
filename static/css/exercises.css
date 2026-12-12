@@ -6,23 +6,26 @@ body {
 
 .deck {
     position: relative;
-    width: min(800px, 80%);
-    aspect-ratio: 3209 /1769;
+    transform-style: preserve-3d;
+    aspect-ratio: 3209 / 2830;
 }
 
 .exercisesCard {
     position: absolute;
     inset: 0;
-    z-index: calc(100 - var(--i));
-    transform: translate(calc(min(var(--depth, var(--i)), 3) * 16px),
-            calc(min(var(--depth, var(--i)), 3) * -16px)) translate(calc(var(--gone, 0) * 100vw),
-            calc(var(--gone, 0) * -40vh));
-    filter: brightness(calc(1 - min(var(--depth, var(--i)), 2) * 0.2));
-    opacity: calc(1 - var(--gone, 0));
+    z-index: var(--z);
+    transform-origin: 50% 68.75%;
+    transform:
+        translateX(calc(var(--d, 0) * 30%))
+        rotateY(calc(-50deg + max(0, 1 - var(--a, 0)) * 35deg))
+        translateZ(calc(max(0, 1 - var(--a, 0)) * 120px));
+    opacity: calc(1 - clamp(0, (var(--a, 0) - 2) / 2, 1));
 }
 
 .folder-body {
-    position: relative;
+    position: absolute;
+    bottom: 0;
+    left: 0;
     width: 100%;
     aspect-ratio: 3209 /1769;
     container-type: inline-size;
@@ -139,4 +142,5 @@ body {
     width: 100%;
     display: grid;
     place-items: center;
+    perspective: 1800px;
 }

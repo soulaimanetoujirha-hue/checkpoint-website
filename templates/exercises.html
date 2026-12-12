@@ -3,7 +3,6 @@
         <script src="/static/js/exercises.js" defer></script>
 {{end}}
 {{define "content"}}
-    <!-- The back-folder shape, defined ONCE. Every folder cuts its art with it: clip-path="url(#backShape)" -->
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
         <defs>
             <clipPath id="backShape">
@@ -20,26 +19,22 @@
                     <section class="exercisesCard" style="--i: {{$i}}">
                         <div class="folder-body">
 
-                            <!-- 1. back plate: the art, cut into the back-folder shape -->
+
                             <svg class="back" viewBox="126 40 3209 1769" preserveAspectRatio="none" aria-hidden="true">
                                 <image href="/static/images/art.webp" x="126" y="40" width="3209" height="1769"
                                        preserveAspectRatio="none" clip-path="url(#backShape)"/>
                             </svg>
 
-                            <!-- 2. progress card: inside the folder, will rise out later -->
                             <div class="progress-card">
                                 <p class="pc-level">Level: {{printf "%02d" $level.Number}}</p>
                                 <span class="pc-open">→</span>
                                 <p class="pc-percent">70%</p>
                             </div>
 
-                            <!-- 3. glass: empty, CSS will blur what's behind it -->
                             <div class="glass"></div>
 
-                            <!-- 4. pocket: your front-folder export (white tint + outline) -->
                             <img class="pocket" src="/static/images/front-folder.svg" alt="">
 
-                            <!-- 5. text on top -->
                             <div class="label">
                                 <p class="levelsCard">Level: {{printf "%02d" $level.Number}}</p>
                                 <ul class="names">

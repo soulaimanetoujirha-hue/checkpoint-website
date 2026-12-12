@@ -1,13 +1,17 @@
 const cards = document.querySelectorAll('.exercisesCard');
 
-window.addEventListener('scroll', () => {
-    const scrolled = window.scrollY / window.innerHeight;
+function update(){
+  const scrolled = window.scrollY / window.innerHeight;
     cards.forEach((card, i) =>{
-        const x = scrolled - i
-        const gone = Math.max(0, Math.min(1, x));
-        card.style.setProperty('--gone', gone);
-        const y = i - scrolled;
-        const depth = Math.max(0, y);
-        card.style.setProperty('--depth', depth);
+        const d = i - scrolled;
+        card.style.setProperty('--d', d);
+        const a = Math.abs(d);
+        card.style.setProperty('--a', a);
+        const z = Math.round(100- a*10);
+        card.style.setProperty('--z', z);
     })
-});
+}
+
+
+window.addEventListener('scroll', update);
+update();
