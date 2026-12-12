@@ -1,0 +1,128 @@
+{
+    "levels": [
+        {
+            "number": 0,
+            "tier": 5,
+            "exercises": [
+                {"name": "only1", "kind": "program", "official": true},
+                {"name": "onlya", "kind": "program", "official": true},
+                {"name": "onlyb", "kind": "program", "official": true},
+                {"name": "onlyf", "kind": "program", "official": true},
+                {"name": "onlyz", "kind": "program", "official": true}
+            ]
+        },
+        {
+            "number": 1,
+            "tier": 10,
+            "exercises": [
+                {"name": "checknumber", "kind": "function", "official": true},
+                {"name": "countalpha", "kind": "function", "official": true},
+                {"name": "countcharacter", "kind": "function", "official": true},
+                {"name": "printif", "kind": "function", "official": true},
+                {"name": "printifnot", "kind": "function", "official": true},
+                {"name": "rectperimeter", "kind": "function", "official": true},
+                {"name": "retainfirsthalf", "kind": "function", "official": true}
+            ]
+        },
+        {
+            "number": 2,
+            "tier": 20,
+            "exercises": [
+                {"name": "cameltosnakecase", "kind": "function", "official": true},
+                {"name": "countrepeats", "kind": "function", "official": false},
+                {"name": "digitlen", "kind": "function", "official": true},
+                {"name": "firstword", "kind": "function", "official": true},
+                {"name": "fishandchips", "kind": "function", "official": true},
+                {"name": "gcd", "kind": "function", "official": true},
+                {"name": "hashcode", "kind": "function", "official": true},
+                {"name": "lastword", "kind": "function", "official": true},
+                {"name": "longestword", "kind": "function", "official": false},
+                {"name": "repeatalpha", "kind": "function", "official": true},
+                {"name": "searchreplace", "kind": "program", "official": true},
+                {"name": "wordanatomy", "kind": "function", "official": false}
+            ]
+        },
+        {
+            "number": 3,
+            "tier": 35,
+            "exercises": [
+                {"name": "cleanstr", "kind": "program", "official": true},
+                {"name": "expandstr", "kind": "program", "official": true},
+                {"name": "findprevprime", "kind": "function", "official": true},
+                {"name": "fromto", "kind": "function", "official": true},
+                {"name": "iscapitalized", "kind": "function", "official": true},
+                {"name": "itoa", "kind": "function", "official": true},
+                {"name": "passwordentropy", "kind": "function", "official": false},
+                {"name": "printmemory", "kind": "function", "official": true},
+                {"name": "printrevcomb", "kind": "program", "official": true},
+                {"name": "thirdtimeisacharm", "kind": "function", "official": true},
+                {"name": "weareunique", "kind": "function", "official": true},
+                {"name": "zipstring", "kind": "function", "official": true}
+            ]
+        },
+        {
+            "number": 4,
+            "tier": 50,
+            "exercises": [
+                {"name": "addprimesum", "kind": "program", "official": true},
+                {"name": "canjump", "kind": "function", "official": true},
+                {"name": "chunk", "kind": "function", "official": true},
+                {"name": "concatalternate", "kind": "function", "official": true},
+                {"name": "concatslice", "kind": "function", "official": true},
+                {"name": "fprime", "kind": "program", "official": true},
+                {"name": "hiddenp", "kind": "program", "official": true},
+                {"name": "inter", "kind": "program", "official": true},
+                {"name": "reversestrcap", "kind": "program", "official": true},
+                {"name": "saveandmiss", "kind": "function", "official": true},
+                {"name": "union", "kind": "program", "official": true},
+                {"name": "wdmatch", "kind": "program", "official": true}
+            ]
+        },
+        {
+            "number": 5,
+            "tier": 65,
+            "exercises": [
+                {"name": "fifthandskip", "kind": "function", "official": true},
+                {"name": "notdecimal", "kind": "function", "official": true},
+                {"name": "revconcatalternate", "kind": "function", "official": true},
+                {"name": "slice", "kind": "function", "official": true}
+            ]
+        },
+        {
+            "number": 6,
+            "tier": 75,
+            "exercises": [
+                {"name": "findpairs", "kind": "program", "official": true},
+                {"name": "revwstr", "kind": "program", "official": true},
+                {"name": "rostring", "kind": "program", "official": true},
+                {"name": "wordflip", "kind": "function", "official": true}
+            ]
+        },
+        {
+            "number": 7,
+            "tier": 85,
+            "exercises": [
+                {"name": "itoabase", "kind": "function", "official": true},
+                {"name": "options", "kind": "program", "official": true},
+                {"name": "piglatin", "kind": "program", "official": true},
+                {"name": "romannumbers", "kind": "program", "official": true}
+            ]
+        },
+        {
+            "number": 8,
+            "tier": 95,
+            "exercises": [
+                {"name": "brackets", "kind": "program", "official": true},
+                {"name": "rpncalc", "kind": "program", "official": true}
+            ]
+        },
+        {
+            "number": 9,
+            "tier": 100,
+            "exercises": [
+                {"name": "brainfuck", "kind": "program", "official": true},
+                {"name": "grouping", "kind": "program", "official": true}
+            ]
+        }
+    ]
+}

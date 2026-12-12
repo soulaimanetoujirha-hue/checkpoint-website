@@ -41,16 +41,15 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
-type Level struct {
-	Number    int
-	Exercises []Exercise
-}
-type Exercise struct {
-	Name string
-}
 type exercisesData struct {
 	Levels []Level
 }
+
+// levels holds every level from data/levels.json. It is filled once in main().
+var levels []Level
+
+// demoSolved is fake progress until students can sign up: level number -> exercises solved.
+var demoSolved = map[int]int{0: 5, 1: 4, 2: 7, 3: 3, 4: 1}
 
 func exercisesHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/exercises" {
@@ -67,81 +66,13 @@ func exercisesHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
 		return
 	}
-	data := exercisesData{
-		Levels: []Level{
-			{
-				Number: 0,
-				Exercises: []Exercise{
-					{Name: "only1"},
-					{Name: "onlya"},
-					{Name: "onlyb"},
-					{Name: "onlyf"},
-					{Name: "onlyz"},
-				},
-			},
-			{
-				Number: 1,
-				Exercises: []Exercise{
-					{Name: "checknumber"},
-					{Name: "countalpha"},
-					{Name: "countcharacter"},
-					{Name: "printif"},
-					{Name: "printifnot"},
-					{Name: "rectperimeter"},
-					{Name: "retainfirsthalf"},
-				},
-			},
-			{
-				Number: 2,
-				Exercises: []Exercise{
-					{Name: "cameltosnakecase"},
-					{Name: "countrepeats"},
-					{Name: "digitlen"},
-					{Name: "firstword"},
-					{Name: "fishandchips"},
-					{Name: "gcd"},
-					{Name: "hashcode"},
-					{Name: "lastword"},
-					{Name: "longestword"},
-					{Name: "repeatalpha"},
-					{Name: "searchreplace"},
-					{Name: "wordanatomy"},
-				},
-			},
-			{
-				Number: 3,
-				Exercises: []Exercise{
-					{Name: "cleanstr"},
-					{Name: "expandstr"},
-					{Name: "findprevprime"},
-					{Name: "fromto"},
-					{Name: "iscapitalized"},
-					{Name: "itoa"},
-					{Name: "passwordentropy"},
-					{Name: "printmemory"},
-					{Name: "printrevcomb"},
-					{Name: "thirdtimeisacharm"},
-					{Name: "weareunique"},
-					{Name: "zipstring"},
-				},
-			},
-			{
-				Number: 4,
-				Exercises: []Exercise{
-					{Name: "addprimesum"},
-					{Name: "canjump"},
-					{Name: "chunk"},
-					{Name: "concatalternate"},
-					{Name: "concatslice"},
-				},
-			},
-			{Number: 5},
-			{Number: 6},
-			{Number: 7},
-			{Number: 8},
-			{Number: 9},
-		},
+	// a copy of the levels, so the fake progress never changes the shared list
+	pageLevels := make([]Level, len(levels))
+	copy(pageLevels, levels)
+	for i := range pageLevels {
+		pageLevels[i].Solved = demoSolved[pageLevels[i].Number]
 	}
+	data := exercisesData{Levels: pageLevels}
 	if err := tmpl.ExecuteTemplate(w, "layout", data); err != nil {
 		log.Println("Error executing template:", err)
 	}

@@ -27,8 +27,8 @@
 
                             <div class="progress-card">
                                 <p class="pc-level">Level: {{printf "%02d" $level.Number}}</p>
-                                <a class="pc-open" href="/level/{{$level.Number}}">→</a>
-                                <p class="pc-percent">70%</p>
+                                {{if $level.Exercises}}<a class="pc-open" href="/level/{{$level.Number}}">→</a>{{end}}
+                                <p class="pc-percent">{{$level.Percent}}%</p>
                             </div>
 
                             <div class="glass"></div>

@@ -8,6 +8,13 @@ import (
 const port = ":8080"
 
 func main() {
+	// read all levels and exercises ONCE, when the server starts
+	var err error
+	levels, err = loadLevels("data/levels.json")
+	if err != nil {
+		log.Fatal("could not load levels: ", err)
+	}
+
 	http.Handle("/static/", http.StripPrefix("/static/",
 		http.FileServer(http.Dir("static"))))
 	http.HandleFunc("/", homeHandler)
