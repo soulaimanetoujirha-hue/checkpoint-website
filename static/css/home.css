@@ -101,3 +101,15 @@ h1{
     font-style: normal;
     font-weight: 600;
 }
+.made, .hero > *, .stats {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .7s ease, transform .7s ease;
+    transition-delay: calc(var(--n, 0) * 120ms);
+}
+body.ready .made,
+body.ready .hero > *,
+body.ready .stats {
+    opacity: 1;
+    transform: none;
+}

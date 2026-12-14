@@ -9,6 +9,19 @@ const glow = [245, 166, 35];
 
 let W, H;
 
+let cover = 1;
+let coverFrom = 1, coverTo = 1, coverStart = 0, coverTime = 1;
+
+function animateCover(to, ms) {
+    coverFrom = cover;
+    coverTo = to;
+    coverStart = performance.now();
+    coverTime = ms;
+}
+
+const ease = (p) => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+
+
 function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     W = canvas.clientWidth;
@@ -26,14 +39,20 @@ function edge(i, y, t) {
     const wave =
         Math.sin(k * 5.2 + t * 0.35 + i * 0.55) * 0.04 +
         Math.sin(k * 11 - t * 0.22 + i * 0.9) * 0.014 +
-        Math.sin(k * 2.1 + t * 0.15 - i * 0.3) * 0.028;
+        Math.sin(k * 2.1 + t * 0.15 - i * 0.3) * 0.028
         Math.sin(k * 7 - t * 0.20 + i * 0.33) * 0.010 +
-        Math.sin(k * 1.1 + t * 0.10 - i * 0.13) * 0.128;
-    return (0.07 + i * 0.058 + wave) * W;
+        Math.sin(k * 1.1 + t * 0.10 - i * 0.13) * 0.05;
+        const rest = 0.07 + i * 0.058;
+    return (rest + (1.25 - rest) * cover + wave) * W;
 }
 
 function draw(now) {
     const t = now / 1000;
+        if (coverStart) {
+        const p = Math.min(1, (now - coverStart) / coverTime);
+        cover = coverFrom + (coverTo - coverFrom) * ease(p);
+        if (p === 1) coverStart = 0;
+    }
 
     ctx.clearRect(0, 0, W, H);
 
@@ -62,3 +81,4 @@ function draw(now) {
 }
 
 requestAnimationFrame(draw);
+animateCover(0, 2200);
