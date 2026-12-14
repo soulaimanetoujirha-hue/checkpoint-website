@@ -53,6 +53,7 @@
                 {{end}}
                 </div>
             </div>
+            {{range $i, $level := .Levels}}<span class="snap" style="--i: {{$i}}"></span>{{end}}
         </section>
     </main>
 {{end}}

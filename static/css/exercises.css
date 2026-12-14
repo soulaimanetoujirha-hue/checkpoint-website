@@ -1,3 +1,7 @@
+html {
+    scroll-snap-type: y mandatory;
+}
+
 body {
     font-family: var(--font-text);
     background: var(--bg);
@@ -38,6 +42,7 @@ body {
     inset: 0;
     width: 100%;
     height: 100%;
+    filter: saturate(calc(1 - min(var(--a, 0), 1) * 0.75)) brightness(calc(1 - min(var(--a, 0), 1) * 0.4));
 }
 
 .progress-card,
@@ -133,8 +138,17 @@ body {
 }
 
 .deck-scroll {
+    position: relative;
     height: calc(var(--count) * 100vh);
     width: 100%;
+}
+
+.snap {
+    position: absolute;
+    top: calc(var(--i) * 100vh);
+    width: 1px;
+    height: 1px;
+    scroll-snap-align: start;
 }
 
 .deck-sticky {

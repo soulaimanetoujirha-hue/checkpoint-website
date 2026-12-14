@@ -6,6 +6,7 @@ function target(){
 
 let current = target();
 let running = false;
+let wanted = null;
 function draw(){
     cards.forEach((card, i) =>{
         const d = i - current;
@@ -31,7 +32,7 @@ cards.forEach((card, i) => {
             closeAll();
             card.classList.add('is-active');
         } else {
-            window.scrollTo({ top: i * window.innerHeight, behavior: 'smooth' });
+            goTo(i);
         }
     });
 });
@@ -40,19 +41,39 @@ function tick(){
     if (Math.abs(target() - current) < 0.001) {
         current = target();
         running = false;
+        wanted = null;
     } else {
         requestAnimationFrame(tick);
     }
 
     draw();
 }
+function goTo(i) {
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    wanted = i;
+    window.scrollTo({ top: i * window.innerHeight, behavior: 'smooth' });
+}
+
 function closeAll() {
     cards.forEach((card) => card.classList.remove('is-active'));
 }
 document.addEventListener('click', closeAll);
 
 document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') closeAll();
+    const middle = wanted ?? Math.round(target());
+
+    if (event.key === 'Escape') {
+        closeAll();
+    } else if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        goTo(middle + 1);
+    } else if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        goTo(middle - 1);
+    } else if (event.key === 'Enter') {
+        closeAll();
+        cards[middle].classList.add('is-active');
+    }
 });
 window.addEventListener('scroll', () => {
     closeAll();
