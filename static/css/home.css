@@ -25,7 +25,7 @@ body{
 .made{
     font-size: .78rem;
     color: var(--muted);
-    letter-spacing: .04rem;
+    letter-spacing: .04em;
     align-self: flex-end;
 }
 .hero{
@@ -38,7 +38,7 @@ body{
 .label{
     font-size: .78rem;
     font-weight: 600;
-    letter-spacing: .28rem;
+    letter-spacing: .28em;
     color: var(--muted);
 }
 h1{

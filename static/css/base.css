@@ -1,9 +1,15 @@
 :root {
+    --font-title: 'Geist', sans-serif;
+    --font-text: 'Geist Mono', monospace;
     --font-display: 'Abril Fatface', Georgia, serif;
     --font-body: 'Inter', system-ui, sans-serif;
+
+    --bg: #0b1218;
+    --teal: #167D8D;
+    --light: #B9E4E8;
+    --orange: #F5A623;
     --text: #eef2f4;
     --muted: #8a99a5;
-    --bg: #0b1218; 
 }
 
 *{
