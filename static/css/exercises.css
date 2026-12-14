@@ -10,15 +10,17 @@ body {
 
 .deck {
     position: relative;
-    width: min(440px, 30vw);
+    width: min(440px, 30vw, 62vh);
     perspective: 1600px;
     aspect-ratio: 3209 / 2830;
     opacity: 0;
-    transition: opacity 0.8s ease;
+    transform: translate(60px, -8vh);
+    transition: opacity 0.8s ease, transform 1s ease;
 }
 
 body.ready .deck {
     opacity: 1;
+    transform: translate(0, -8vh);
 }
 
 .exercisesCard {

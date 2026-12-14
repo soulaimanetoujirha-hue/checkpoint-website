@@ -7,6 +7,13 @@ import (
 
 const port = ":8080"
 
+func noCache(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Cache-Control", "no-cache")
+		next.ServeHTTP(w, r)
+	})
+}
+
 func main() {
 	// read all levels and exercises ONCE, when the server starts
 	var err error
@@ -15,8 +22,8 @@ func main() {
 		log.Fatal("could not load levels: ", err)
 	}
 
-	http.Handle("/static/", http.StripPrefix("/static/",
-		http.FileServer(http.Dir("static"))))
+	static := http.StripPrefix("/static/", http.FileServer(http.Dir("static")))
+	http.Handle("/static/", noCache(static))
 	http.HandleFunc("/", homeHandler)
 	http.HandleFunc("/exercises", exercisesHandler)
 

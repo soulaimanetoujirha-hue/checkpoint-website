@@ -84,4 +84,4 @@ window.addEventListener('scroll', () => {
 });
 draw();
 
-setTimeout(() => document.body.classList.add('ready'), 1500);
+setTimeout(() => document.body.classList.add('ready'), 1800);
