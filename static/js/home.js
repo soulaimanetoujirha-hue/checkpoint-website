@@ -1,13 +1,5 @@
 const canvas = document.getElementById('waves');
-const ctx = canvas.getContext('2d')
-
-ctx.beginPath();          // "I'm starting a new shape"
-ctx.moveTo(x, y);         // put the pen down here (without drawing)
-ctx.lineTo(x, y);         // draw a line to here
-ctx.lineTo(x, y);         // ...and to here
-ctx.closePath();          // draw back to the start, closing the shape
-ctx.fillStyle = 'rgb(200, 210, 215)';
-ctx.fill();  
+const ctx = canvas.getContext('2d');
 
 let W, H;
 
