@@ -1,8 +1,10 @@
 {{define "head"}}
         <link rel="stylesheet" href="/static/css/exercises.css">
+        <script src="/static/js/waves.js" defer></script>
         <script src="/static/js/exercises.js" defer></script>
 {{end}}
 {{define "content"}}
+    <canvas id="waves"></canvas>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
         <defs>
             <clipPath id="backShape">

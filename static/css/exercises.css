@@ -10,9 +10,15 @@ body {
 
 .deck {
     position: relative;
-    width: min(520px, 44vw);
+    width: min(440px, 30vw);
     perspective: 1600px;
     aspect-ratio: 3209 / 2830;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+body.ready .deck {
+    opacity: 1;
 }
 
 .exercisesCard {
@@ -139,6 +145,7 @@ body {
 
 .deck-scroll {
     position: relative;
+    z-index: 1;
     height: calc(var(--count) * 100vh);
     width: 100%;
 }
@@ -158,5 +165,6 @@ body {
     height: 100vh;
     width: 100%;
     display: grid;
-    place-items: center;
+    place-items: center end;
+    padding-right: 12vw;
 }
