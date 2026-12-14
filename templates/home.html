@@ -3,26 +3,17 @@
     <script src="/static/js/home.js" defer></script>
 {{end}}
 
-{{define "content"}}    
-    <main class="hero">
-    <section class="hero-text">
-        <p class="madeby">Made by <span>Soul</span> <br>CHECKPOINT TRAINING GO <br> 2026</p>
-        <h1 class="typing-wrapper">
-            <span id="typed-text1"></span>
-            <span id="typed-text2"></span>
-        </h1>
-        <p class="under-title">64 exercises <span>·</span> 10 levels <span>·</span> <br> Zero excuses.</p>
-        <a href="#" class="explore">START FROM HERE <span class="explore-arrow">→</span></a>
-    </section>
-    <section class="progress">
-        <div class="solved">
-            <p class="progress-solved"><span>{{.Solved}}</span>/{{.Total}} <br>Solved</p>
+
+{{define "content"}}
+    <canvas id="waves"></canvas>
+    <aside class="panel">
+        <p class="made">Made by Soul · 2026</p>
+        <div class="hero">
+            <p class="label">GO CHECKPOINT TRAINING</p>
+            <h1>Exit Zero</h1>
+            <p class="line">Train every exercise until your code exits clean. Level by level.</p>
+            <a href="/exercises" class="start">Start at level 0 <span>→</span></a>
         </div>
-        <p class="progress-examreach"><span>{{.Reach}}</span>/{{.Level}}<br>Exam Reach</p>
-    </section>
-    <section class="hero-cat">
-        <img src="/static/images/logocat.png" class="cat" alt="Sleepy black cat with orange eyes">
-    </section>
-    </main>
-    <div class="cover"></div>
-{{end}} 
+        <p class="stats"><b>64</b> exercises · <b>10</b> levels · <i>0</i> excuses</p>
+    </aside>
+{{end}}
