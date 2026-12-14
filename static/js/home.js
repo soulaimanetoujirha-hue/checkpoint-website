@@ -39,16 +39,17 @@ function edge(i, y, t) {
     const wave =
         Math.sin(k * 5.2 + t * 0.35 + i * 0.55) * 0.04 +
         Math.sin(k * 11 - t * 0.22 + i * 0.9) * 0.014 +
-        Math.sin(k * 2.1 + t * 0.15 - i * 0.3) * 0.028
+        Math.sin(k * 2.1 + t * 0.15 - i * 0.3) * 0.028 +
         Math.sin(k * 7 - t * 0.20 + i * 0.33) * 0.010 +
         Math.sin(k * 1.1 + t * 0.10 - i * 0.13) * 0.05;
-        const rest = 0.07 + i * 0.058;
+    const rest = 0.07 + i * 0.058;
     return (rest + (1.25 - rest) * cover + wave) * W;
 }
 
 function draw(now) {
     const t = now / 1000;
-        if (coverStart) {
+
+    if (coverStart) {
         const p = Math.min(1, (now - coverStart) / coverTime);
         cover = coverFrom + (coverTo - coverFrom) * ease(p);
         if (p === 1) coverStart = 0;
@@ -82,3 +83,4 @@ function draw(now) {
 
 requestAnimationFrame(draw);
 animateCover(0, 2200);
+setTimeout(() => document.body.classList.add('ready'), 1500);
