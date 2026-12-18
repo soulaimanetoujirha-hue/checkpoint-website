@@ -35,20 +35,9 @@ cd checkpoint-website
 docker compose up --build
 ```
 
-Open http://localhost:8000 and sign up. Your account lives in a Docker volume, so it is still there the next time you start it.
+Open http://localhost:8000 and sign up. Your account lives in a Docker volume, so it is still there the next time you start it. Friends on the same network can open it from their own computer with your computer's IP, for example `http://192.168.1.20:8000`.
 
 Without Docker you need Go 1.27, then run `go run .` in the project folder.
-
-## Put it online
-
-`compose.server.yaml` is the setup for one server shared by everyone:
-
-- every test runs in its own container, with no network, 256 MB of memory and 1 CPU, and the container is deleted right after
-- you need an account to run code, and an account can start 12 runs per minute
-- Caddy takes care of HTTPS
-- the database is copied every day and the last 14 copies are kept
-
-The step by step guide for the Oracle Cloud free tier is in [docs/deploy-oracle.md](docs/deploy-oracle.md).
 
 ## How it is built
 
