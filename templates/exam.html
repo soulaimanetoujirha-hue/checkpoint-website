@@ -1,0 +1,94 @@
+{{define "head"}}
+        <link rel="stylesheet" href="/static/css/level.css">
+        <link rel="stylesheet" href="/static/css/exam.css">
+        <script src="/static/js/highlight.js" defer></script>
+        {{if not .Active}}<script src="/static/js/corners.js" defer></script>{{end}}
+        <script src="/static/js/level.js" defer></script>
+        <script src="/static/js/exam.js" defer></script>
+{{end}}
+{{define "content"}}
+    {{if not .Active}}<canvas id="corners" aria-hidden="true"></canvas>{{end}}
+
+    <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="menu">
+        <a href="/" style="--n: 1">Home</a>
+        <a href="/exercises" style="--n: 2">Levels</a>
+        <a href="/exam" style="--n: 3">Exams</a>
+        <form method="post" action="/logout" style="--n: 4"><button class="menu-link">Log out <small>{{.User}}</small></button></form>
+    </nav>
+    <div class="curtain"></div>
+
+    <main class="pages" data-user="{{.User}}">
+    {{if .Active}}
+        {{$ex := .Current}}
+        <section class="page exercise exam-run" data-name="{{$ex.Name}}" data-exam="{{.Exam.ID}}" data-run-url="/exam/submit">
+            <div class="inner">
+                <header class="exam-head">
+                    <h2 class="ex-name">{{$ex.Name}}</h2>
+                    <p class="exam-info">
+                        <span>LEVEL <b>{{printf "%02d" .Exam.Level}}</b></span>
+                        <span><b>{{.Exam.Score}}</b> / {{.MaxScore}} PTS</span>
+                        <span>TRIES <b>{{.Exam.Tries}}</b></span>
+                        <span class="timer" data-ends="{{.Exam.Ends.UnixMilli}}">--:--:--</span>
+                    </p>
+                    <form method="post" action="/exam/stop" class="give-up"><button>Give up</button></form>
+                </header>
+                <div class="ex-grid">
+                    <div class="ex-col">
+                        <div class="box instructions">
+                            <h3>Instructions</h3>
+                            <div class="subject">{{$ex.Instructions}}</div>
+                        </div>
+                        <div class="box output">
+                            <div class="out-head">
+                                <h3>Output:</h3>
+                                <p class="score"></p>
+                                <button class="show-example" hidden>show example</button>
+                            </div>
+                            <div class="example">{{if $ex.Output}}<pre>{{$ex.Output}}</pre>{{end}}</div>
+                            <div class="results" hidden></div>
+                        </div>
+                    </div>
+                    <div class="ex-col editor-col">
+                        <div class="box editor" data-name="{{$ex.Name}}">
+                            <div class="bar tabs">
+                                {{if $ex.Main}}<button class="tab" data-tab="main">main.go</button>{{end}}
+                                <button class="tab is-on" data-tab="code">{{$ex.File}}</button>
+                            </div>
+                            <div class="files">
+                                {{if $ex.Main}}<pre class="file go" data-file="main" hidden>{{$ex.Main}}</pre>{{end}}
+                                <div class="file code-wrap" data-file="code">
+                                    <pre class="hl" aria-hidden="true"></pre>
+                                    <textarea class="code" spellcheck="false" autocapitalize="off" autocomplete="off">{{$ex.Starter}}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box bar actions">
+                            <button class="run"><span>▶</span> Submit</button>
+                            <button class="reset">Reset to starter</button>
+                            <p class="note"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    {{else}}
+        <section class="hero exam-start">
+            <div class="hero-text">
+                <h1 style="--n: 1">The exam.</h1>
+                <p class="line" style="--n: 2">{{.Duration}}. One random exercise per level. Pass it to climb, fail it and try again. No hints, no Claude.</p>
+                <form method="post" action="/exam/start" style="--n: 3">
+                    <button class="start">Start the exam <span>→</span></button>
+                </form>
+                {{if .History}}
+                <ul class="history" style="--n: 4">
+                    {{range .History}}
+                    <li><span>{{.Started.Format "02 Jan 15:04"}}</span><b>{{.Score}} pts</b><span>level {{printf "%02d" .Level}}</span></li>
+                    {{end}}
+                </ul>
+                {{end}}
+            </div>
+        </section>
+    {{end}}
+    </main>
+{{end}}
