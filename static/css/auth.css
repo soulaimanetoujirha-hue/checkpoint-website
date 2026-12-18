@@ -1,0 +1,151 @@
+.made a,
+.switch a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(238, 242, 244, .3);
+    transition: color .2s, border-color .2s;
+}
+
+.made a:hover,
+.switch a:hover {
+    color: var(--orange);
+    border-color: var(--orange);
+}
+
+.auth h1 {
+    margin-bottom: 2rem;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    width: min(22rem, 100%);
+    margin-bottom: 1.3rem;
+}
+
+.field span {
+    font-size: .72rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.field input {
+    font: inherit;
+    font-size: 1.05rem;
+    color: var(--text);
+    background: none;
+    border: 0;
+    border-bottom: 1px solid rgba(238, 242, 244, .35);
+    padding: .5rem 0;
+    outline: none;
+    transition: border-color .2s;
+}
+
+.field input:focus {
+    border-color: var(--orange);
+}
+
+.error {
+    color: var(--orange);
+    font-size: .9rem;
+    margin-bottom: .4rem;
+}
+
+.auth .start {
+    margin-top: 1.2rem;
+    cursor: pointer;
+    background: none;
+    font-family: inherit;
+}
+
+.switch {
+    margin-top: 1.6rem;
+    font-size: .9rem;
+    color: var(--muted);
+}
+
+.switch,
+.error {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .7s, transform .7s;
+    transition-delay: calc(var(--n, 0) * 120ms);
+}
+
+body.ready .switch,
+body.ready .error {
+    opacity: 1;
+    transform: none;
+}
+
+.topbar {
+    align-self: stretch;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.who {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+}
+
+.who form {
+    display: contents;
+}
+
+.avatar {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--orange);
+    color: var(--bg);
+    font-family: var(--font-title);
+    font-weight: 800;
+    font-size: .8rem;
+    text-transform: uppercase;
+}
+
+.name {
+    color: var(--text);
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.who .logout {
+    font: inherit;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    padding: 0;
+    margin-left: .3rem;
+    cursor: pointer;
+    transition: color .2s;
+}
+
+.who .logout:hover,
+.who a:hover {
+    color: var(--orange);
+}
+
+.who a {
+    color: var(--text);
+    text-decoration: none;
+    border: 0;
+    transition: color .2s, border-color .2s;
+}
+
+.who .pill {
+    padding: .35rem .9rem;
+    border: 1px solid rgba(238, 242, 244, .4);
+    border-radius: 1000px;
+}
+
+.who .pill:hover {
+    border-color: var(--orange);
+}
