@@ -4,13 +4,12 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"strconv"
 )
 
 type homeData struct {
-	Solved int
-	Total  int
-	Reach  int
-	Level  int
+	User  string
+	Total int
 }
 
 func homeHandler(w http.ResponseWriter, r *http.Request) {
@@ -30,11 +29,10 @@ func homeHandler(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	user, _ := currentUser(r)
 	data := homeData{
-		Solved: 10,
-		Total:  64,
-		Reach:  2,
-		Level:  10,
+		User:  user.Name,
+		Total: totalExercises(),
 	}
 	if err := tmpl.ExecuteTemplate(w, "layout", data); err != nil {
 		log.Println("Error executing template:", err)
@@ -46,8 +44,6 @@ type exercisesData struct {
 }
 
 var levels []Level
-
-var demoSolved = map[int]int{0: 5, 1: 4, 2: 7, 3: 3, 4: 1}
 
 func exercisesHandler(w http.ResponseWriter, r *http.Request) {
 	if r.URL.Path != "/exercises" {
@@ -64,13 +60,47 @@ func exercisesHandler(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
 		return
 	}
-	pageLevels := make([]Level, len(levels))
-	copy(pageLevels, levels)
-	for i := range pageLevels {
-		pageLevels[i].Solved = demoSolved[pageLevels[i].Number]
-	}
-	data := exercisesData{Levels: pageLevels}
+	data := exercisesData{Levels: levels}
 	if err := tmpl.ExecuteTemplate(w, "layout", data); err != nil {
 		log.Println("Error executing template:", err)
 	}
+}
+
+type levelData struct {
+	User    string
+	Level   Level
+	Next    int
+	HasNext bool
+}
+
+func levelHandler(w http.ResponseWriter, r *http.Request) {
+	n, err := strconv.Atoi(r.PathValue("n"))
+	if err != nil || n < 1 || n > len(levels) {
+		http.Error(w, "404 Not Found", http.StatusNotFound)
+		return
+	}
+	tmpl, err := template.ParseFiles("templates/layout.html", "templates/level.html")
+	if err != nil {
+		log.Println("template parse error:", err)
+		http.Error(w, "500 Internal Server Error", http.StatusInternalServerError)
+		return
+	}
+	user, _ := currentUser(r)
+	data := levelData{
+		User:    user.Name,
+		Level:   levels[n-1],
+		Next:    n + 1,
+		HasNext: n < len(levels),
+	}
+	if err := tmpl.ExecuteTemplate(w, "layout", data); err != nil {
+		log.Println("Error executing template:", err)
+	}
+}
+
+func totalExercises() int {
+	total := 0
+	for _, level := range levels {
+		total += len(level.Exercises)
+	}
+	return total
 }
