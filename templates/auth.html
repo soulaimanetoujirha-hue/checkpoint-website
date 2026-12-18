@@ -1,0 +1,39 @@
+{{define "head"}}
+    <link rel="stylesheet" href="/static/css/home.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
+    <script src="/static/js/waves.js" defer></script>
+    <script src="/static/js/auth.js" defer></script>
+{{end}}
+
+{{define "content"}}
+    <canvas id="waves"></canvas>
+    <aside class="panel">
+        <p class="made" style="--n: 6"><a href="/">← Exit Zero</a></p>
+        <form class="hero auth" method="post" action="/{{.Mode}}">
+            <p class="label" style="--n: 1">{{if eq .Mode "login"}}WELCOME BACK{{else}}NEW HERE{{end}}</p>
+            <h1 style="--n: 2">{{if eq .Mode "login"}}Log in{{else}}Sign up{{end}}</h1>
+            <input type="hidden" name="next" value="{{.Next}}">
+            <label class="field" style="--n: 3">
+                <span>Username</span>
+                <input name="username" value="{{.Username}}" autocomplete="username" required autofocus>
+            </label>
+            <label class="field" style="--n: 4">
+                <span>Password</span>
+                <input name="password" type="password" autocomplete="{{if eq .Mode "login"}}current-password{{else}}new-password{{end}}" required>
+            </label>
+            {{if .Invite}}
+            <label class="field" style="--n: 4">
+                <span>Invite code</span>
+                <input name="invite" autocomplete="off" required>
+            </label>
+            {{end}}
+            {{if .Error}}<p class="error" style="--n: 5">{{.Error}}</p>{{end}}
+            <button class="start" type="submit" style="--n: 5">{{if eq .Mode "login"}}Log in{{else}}Create my account{{end}} <span>→</span></button>
+            <p class="switch" style="--n: 6">
+                {{if eq .Mode "login"}}No account? <a href="/signup?next={{.Next}}">Sign up</a>
+                {{else}}Already have one? <a href="/login?next={{.Next}}">Log in</a>{{end}}
+            </p>
+        </form>
+        <p class="stats" style="--n: 6">Your code and your progress are saved on your account.</p>
+    </aside>
+{{end}}
