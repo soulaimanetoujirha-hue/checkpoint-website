@@ -170,3 +170,6 @@ body.ready .deck {
     place-items: center end;
     padding-right: 12vw;
 }
+.label .names .done {
+    color: var(--orange);
+}
