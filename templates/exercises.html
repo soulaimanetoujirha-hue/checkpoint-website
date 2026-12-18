@@ -18,7 +18,7 @@
             <div class="deck-sticky">
                 <div class="deck">
                 {{range $i, $level := .Levels}}
-                    <section class="exercisesCard" style="--i: {{$i}}">
+                    <section class="exercisesCard" style="--i: {{$i}}" data-names="{{range $j, $e := $level.Exercises}}{{if $j}},{{end}}{{$e.Name}}{{end}}">
                         <div class="folder-body">
 
 
@@ -30,7 +30,7 @@
                             <div class="progress-card">
                                 <p class="pc-level">Level: {{printf "%02d" $level.Number}}</p>
                                 {{if $level.Exercises}}<a class="pc-open" href="/level/{{$level.Number}}">→</a>{{end}}
-                                <p class="pc-percent">{{$level.Percent}}%</p>
+                                <p class="pc-percent">0%</p>
                             </div>
 
                             <div class="glass"></div>
@@ -41,7 +41,7 @@
                                 <p class="levelsCard">Level: {{printf "%02d" $level.Number}}</p>
                                 <ul class="names">
                                     {{range $j, $exercise := $level.Exercises}}
-                                        {{if lt $j 5}}<li class="exerciseName">{{$exercise.Name}}</li>{{end}}
+                                        {{if lt $j 5}}<li class="exerciseName" data-name="{{$exercise.Name}}">{{$exercise.Name}}</li>{{end}}
                                     {{else}}
                                         <li class="soon">coming soon</li>
                                     {{end}}
