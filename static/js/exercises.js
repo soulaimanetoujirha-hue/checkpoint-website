@@ -1,5 +1,25 @@
 const cards = document.querySelectorAll('.exercisesCard');
 
+function showProgress(isSolved) {
+    cards.forEach((card) => {
+        const names = card.dataset.names ? card.dataset.names.split(',') : [];
+        const solved = names.filter(isSolved).length;
+        const percent = names.length ? Math.round(solved * 100 / names.length) : 0;
+        card.querySelector('.pc-percent').textContent = percent + '%';
+        card.querySelectorAll('.exerciseName').forEach((li) => {
+            li.classList.toggle('done', isSolved(li.dataset.name));
+        });
+    });
+}
+
+showProgress((name) => !!localStorage.getItem('solved:' + name));
+fetch('/api/progress')
+    .then((r) => r.json())
+    .then((data) => {
+        if (data.user) showProgress((name) => data.solved.includes(name));
+    })
+    .catch(() => {});
+
 function target(){
     return window.scrollY / window.innerHeight;
 }
@@ -85,3 +105,17 @@ window.addEventListener('scroll', () => {
 draw();
 
 setTimeout(() => document.body.classList.add('ready'), 1800);
+
+const exitTime = 1300;
+const arrows = document.querySelectorAll('.pc-open');
+
+arrows.forEach((arrow) => {
+    arrow.addEventListener('click', (event) => {
+        event.preventDefault();
+        document.body.classList.remove('ready');
+        animateCover(1, exitTime);
+        setTimeout(() => {
+            window.location.href = arrow.href;
+        }, exitTime);
+    });
+});
