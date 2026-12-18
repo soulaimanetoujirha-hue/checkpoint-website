@@ -1,0 +1,87 @@
+{{define "head"}}
+        <link rel="stylesheet" href="/static/css/level.css">
+        <script src="/static/js/highlight.js" defer></script>
+        <script src="/static/js/corners.js" defer></script>
+        <script src="/static/js/level.js" defer></script>
+{{end}}
+{{define "content"}}
+    <video class="intro" src="/static/video/drop-transition.mp4" autoplay muted playsinline preload="auto" aria-hidden="true"></video>
+    <canvas id="corners" aria-hidden="true"></canvas>
+
+    <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
+    <nav class="menu">
+        <a href="/" style="--n: 1">Home</a>
+        <a href="/exercises" style="--n: 2">Levels</a>
+        <a href="/exam" style="--n: 3">Exams</a>
+        {{if .User}}<form method="post" action="/logout" style="--n: 4"><button class="menu-link">Log out <small>{{.User}}</small></button></form>
+        {{else}}<a href="/login?next=/level/{{.Level.Number}}" style="--n: 4">Log in</a>{{end}}
+    </nav>
+    <div class="curtain"></div>
+
+    <main class="pages" data-user="{{.User}}">
+        <section class="hero">
+            <div class="hero-text">
+                <h1 style="--n: 1">{{.Level.Title}}</h1>
+                <p class="line" style="--n: 2">{{.Level.Line}}</p>
+            </div>
+        </section>
+
+        {{range $ex := .Level.Exercises}}
+        <section class="page exercise stack" data-name="{{$ex.Name}}">
+            <div class="inner">
+                <h2 class="ex-name">{{$ex.Name}} <span class="solved-mark">✓ solved</span></h2>
+                <div class="ex-grid">
+                    <div class="ex-col">
+                        <div class="box instructions">
+                            <h3>Instructions</h3>
+                            <div class="subject">{{$ex.Instructions}}</div>
+                        </div>
+                        <div class="box output">
+                            <div class="out-head">
+                                <h3>Output:</h3>
+                                <p class="score"></p>
+                                <button class="show-example" hidden>show example</button>
+                            </div>
+                            <div class="example">{{if $ex.Output}}<pre>{{$ex.Output}}</pre>{{end}}</div>
+                            <div class="results" hidden></div>
+                        </div>
+                    </div>
+                    <div class="ex-col editor-col">
+                        <div class="box editor" data-name="{{$ex.Name}}">
+                            <div class="bar tabs">
+                                {{if $ex.Main}}<button class="tab" data-tab="main">main.go</button>{{end}}
+                                <button class="tab is-on" data-tab="code">{{$ex.File}}</button>
+                            </div>
+                            <div class="files">
+                                {{if $ex.Main}}<pre class="file go" data-file="main" hidden>{{$ex.Main}}</pre>{{end}}
+                                <div class="file code-wrap" data-file="code">
+                                    <pre class="hl" aria-hidden="true"></pre>
+                                    <textarea class="code" spellcheck="false" autocapitalize="off" autocomplete="off">{{$ex.Starter}}</textarea>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="box bar actions">
+                            <button class="run"><span>▶</span> Run tests</button>
+                            <button class="reset">Reset to starter</button>
+                            <button class="ask">Ask Claude ↗</button>
+                            <p class="note"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        {{end}}
+
+        <section class="page end stack">
+            <div class="inner">
+                <p class="label end-count">LEVEL {{printf "%02d" .Level.Number}} · <b>0</b> / {{len .Level.Exercises}} SOLVED</p>
+                <h2>Level cleared? <i>Exit 0.</i></h2>
+                {{if .HasNext}}
+                <a href="/level/{{.Next}}" class="start leave">Next level <span>→</span></a>
+                {{else}}
+                <a href="/exercises" class="start leave">Back to the levels <span>→</span></a>
+                {{end}}
+            </div>
+        </section>
+    </main>
+{{end}}
