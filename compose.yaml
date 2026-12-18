@@ -1,0 +1,21 @@
+services:
+  exitzero:
+    build:
+      context: .
+      target: app
+    ports:
+      - "8000:8000"
+    volumes:
+      - exitzero-data:/app/db
+      - exitzero-backups:/app/backups
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 200
+    mem_limit: 1g
+
+volumes:
+  exitzero-data:
+  exitzero-backups:
