@@ -1,0 +1,98 @@
+.exam-head {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    padding-right: 4rem;
+}
+
+.exam-head .ex-name {
+    padding-right: 0;
+}
+
+.exam-info {
+    display: flex;
+    gap: 1.6rem;
+    font-family: var(--font-text);
+    font-size: .78rem;
+    letter-spacing: .12em;
+    color: var(--muted);
+}
+
+.exam-info b {
+    color: var(--text);
+    font-weight: 400;
+}
+
+.timer {
+    color: var(--accent);
+}
+
+.timer.low {
+    animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .3; }
+}
+
+.give-up {
+    margin-left: auto;
+}
+
+.give-up button {
+    font-family: var(--font-text);
+    font-size: .75rem;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--line);
+    border-radius: 1000px;
+    padding: .4rem .9rem;
+    cursor: pointer;
+}
+
+.give-up button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.exam-start .hero-text {
+    inset: 0;
+}
+
+.exam-start .line {
+    max-width: 40ch;
+    line-height: 1.6;
+}
+
+.exam-start .start {
+    margin-top: 2.4rem;
+    cursor: pointer;
+    background: none;
+    font-family: inherit;
+}
+
+.history {
+    list-style: none;
+    margin-top: 2.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    font-family: var(--font-text);
+    font-size: .8rem;
+    color: var(--muted);
+}
+
+.history li {
+    display: grid;
+    grid-template-columns: 8rem 5rem 6rem;
+    gap: 1rem;
+}
+
+.history b {
+    color: var(--accent);
+    font-weight: 400;
+}
+
+.exam-run.passed .box.output {
+    border-color: var(--accent);
+}
