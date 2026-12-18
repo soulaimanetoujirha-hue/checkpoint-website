@@ -8,6 +8,8 @@ I made it because I wanted one place to open an exercise, write the code, press 
 
 ## What it does
 
+The exercises and tests are built to be as close as possible to what you get in the real checkpoint, so you can prepare well. They are not an exact copy: in the exam the test files can be a little different, so read the subject carefully and test your own edge cases too.
+
 - 61 exercises in 10 levels, from `only1` to `brainfuck`, the ones you meet in the checkpoints.
 - Each exercise has its subject, a starter file and real tests. **Run tests** compiles your code and compares the output byte by byte, newlines included.
 - The exam rules are checked: you print with `z01.PrintRune`, and you can only import `os` and `github.com/01-edu/z01` (plus `strings`, `unicode` or `math` in the few exercises that allow them).
@@ -82,6 +84,6 @@ Everything is set with environment variables, all of them optional:
 
 ## Credits
 
-The subjects come from the public 01-edu curriculum, and `z01.PrintRune` copies the behaviour of the 01-edu `z01` package.
+Made by Soul (Soulaimane Toujirha, `stoujirh`), student at grit:lab in Mariehamn, 2026.
 
-Made by Soul (stoujirh), student at Grit:lab, 2026.
+The subjects come from the public 01-edu curriculum, and `z01.PrintRune` copies the behaviour of the 01-edu `z01` package.
