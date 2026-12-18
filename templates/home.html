@@ -1,5 +1,6 @@
 {{define "head"}}
     <link rel="stylesheet" href="/static/css/home.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
     <script src="/static/js/waves.js" defer></script>
     <script src="/static/js/home.js" defer></script>
 {{end}}
@@ -8,13 +9,27 @@
 {{define "content"}}
     <canvas id="waves"></canvas>
     <aside class="panel">
-        <p class="made" style="--n: 6">Made by Soul · 2026</p>
+        <div class="made topbar" style="--n: 6">
+            {{if .User}}
+            <div class="who">
+                <span class="avatar">{{slice .User 0 1}}</span>
+                <span class="name">{{.User}}</span>
+                <form method="post" action="/logout"><button class="logout">Log out</button></form>
+            </div>
+            {{else}}
+            <div class="who">
+                <a href="/login">Log in</a>
+                <a href="/signup" class="pill">Sign up</a>
+            </div>
+            {{end}}
+            <span>Made by Soul · 2026</span>
+        </div>
         <div class="hero">
             <p class="label" style="--n: 1">GO CHECKPOINT TRAINING</p>
             <h1 style="--n: 2">Exit Zero</h1>
             <p class="line" style="--n: 3">Train every exercise until your code exits clean. Level by level.</p>
-            <a href="/exercises" class="start" style="--n: 4">Start at level 0 <span>→</span></a>
+            <a href="/exercises" class="start" style="--n: 4">Start at level 1 <span>→</span></a>
         </div>
-        <p class="stats" style="--n: 5"><b>64</b> exercises · <b>10</b> levels · <i>0</i> excuses</p>
+        <p class="stats" style="--n: 5"><b>{{.Total}}</b> exercises · <b>10</b> levels · <i>0</i> excuses</p>
     </aside>
 {{end}}
