@@ -1,0 +1,46 @@
+services:
+  runner:
+    build:
+      context: .
+      target: app
+    image: exitzero-runner
+    entrypoint: ["true"]
+    restart: "no"
+
+  exitzero:
+    build:
+      context: .
+      target: server
+    depends_on:
+      - runner
+    environment:
+      EXITZERO_SANDBOX: docker
+      EXITZERO_RUNNER_IMAGE: exitzero-runner
+      EXITZERO_REQUIRE_LOGIN: "1"
+      EXITZERO_SECURE_COOKIES: "1"
+      EXITZERO_MAX_RUNS: "4"
+      EXITZERO_INVITE_CODE: ${INVITE_CODE:-}
+    volumes:
+      - exitzero-data:/app/db
+      - exitzero-backups:/app/backups
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2-alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?set DOMAIN to your domain name, for example DOMAIN=exitzero.example.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on:
+      - exitzero
+    restart: unless-stopped
+
+volumes:
+  exitzero-data:
+  exitzero-backups:
+  caddy-data:
