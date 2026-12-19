@@ -2,3 +2,4 @@
 db
 *.exe
 .DS_Store
+*_test.go
