@@ -100,13 +100,14 @@ const progress = loggedIn
 
 document.querySelectorAll('.exercise').forEach((section) => {
     const name = section.dataset.name;
+    const lang = section.dataset.lang || 'go';
     const tabs = section.querySelectorAll('.tab');
     const files = section.querySelectorAll('.file');
     const code = section.querySelector('.code');
     const hl = section.querySelector('.hl');
 
     function paint() {
-        hl.innerHTML = highlightGo(code.value) + (code.value.endsWith('\n') ? ' ' : '');
+        hl.innerHTML = highlight(code.value, lang) + (code.value.endsWith('\n') ? ' ' : '');
         hl.scrollTop = code.scrollTop;
         hl.scrollLeft = code.scrollLeft;
     }
@@ -154,8 +155,8 @@ document.querySelectorAll('.exercise').forEach((section) => {
         }, 800);
     }
 
-    section.querySelectorAll('.file.go, .subject code.language-go').forEach((block) => {
-        block.innerHTML = highlightGo(block.textContent);
+    section.querySelectorAll('.file.go, .subject code.language-go, .subject code.language-js').forEach((block) => {
+        block.innerHTML = highlight(block.textContent, lang);
     });
     if (localStorage.getItem('solved:' + name)) {
         markSolved(section);
@@ -209,8 +210,9 @@ document.querySelectorAll('.exercise').forEach((section) => {
     section.querySelector('.ask')?.addEventListener('click', () => {
         const file = section.querySelector('.tab[data-tab="code"]').textContent.trim();
         const subject = section.querySelector('.subject').innerText.trim().slice(0, 2500);
-        let prompt = `I'm training for the 01-edu Go checkpoint. The exercise is "${name}".\n\n`
-            + `Subject:\n${subject}\n\nMy code (${file}):\n\`\`\`go\n${code.value.slice(0, 3000)}\n\`\`\`\n\n`;
+        const track = lang === 'js' ? 'JS' : 'Go';
+        let prompt = `I'm training for the 01-edu ${track} checkpoint. The exercise is "${name}".\n\n`
+            + `Subject:\n${subject}\n\nMy code (${file}):\n\`\`\`${lang}\n${code.value.slice(0, 3000)}\n\`\`\`\n\n`;
         if (lastResult && lastResult.error) {
             prompt += `It does not compile:\n${lastResult.error.slice(0, 800)}\n\n`;
         } else if (lastResult) {
@@ -221,7 +223,11 @@ document.querySelectorAll('.exercise').forEach((section) => {
             }
             prompt += '\n';
         }
-        prompt += 'Exam rules: printing must use z01.PrintRune from github.com/01-edu/z01 (no fmt), and only os and z01 can be imported.\n\n';
+        if (lang === 'js') {
+            prompt += 'The grader calls my function and compares what it returns with the expected value (deep equality).\n\n';
+        } else {
+            prompt += 'Exam rules: printing must use z01.PrintRune from github.com/01-edu/z01 (no fmt), and only os and z01 can be imported.\n\n';
+        }
         prompt += "Please don't give me the full solution. Explain what is wrong and give me a hint so I can fix it myself.";
         window.open('https://claude.ai/new', '_blank', 'noopener');
         navigator.clipboard.writeText(prompt)
