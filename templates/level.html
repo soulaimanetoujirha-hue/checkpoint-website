@@ -11,10 +11,10 @@
     <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="menu">
         <a href="/" style="--n: 1">Home</a>
-        <a href="/exercises" style="--n: 2">Levels</a>
-        <a href="/exam" style="--n: 3">Exams</a>
+        <a href="{{.Track.LevelsURL}}" style="--n: 2">Levels</a>
+        <a href="{{.Track.ExamURL}}" style="--n: 3">Exams</a>
         {{if .User}}<form method="post" action="/logout" style="--n: 4"><button class="menu-link">Log out <small>{{.User}}</small></button></form>
-        {{else}}<a href="/login?next=/level/{{.Level.Number}}" style="--n: 4">Log in</a>{{end}}
+        {{else}}<a href="/login?next={{.Track.LevelURL .Level.Number}}" style="--n: 4">Log in</a>{{end}}
     </nav>
     <div class="curtain"></div>
 
@@ -27,9 +27,9 @@
         </section>
 
         {{range $ex := .Level.Exercises}}
-        <section class="page exercise stack" data-name="{{$ex.Name}}">
+        <section class="page exercise stack" data-name="{{$ex.Name}}" data-lang="{{$ex.Lang}}">
             <div class="inner">
-                <h2 class="ex-name">{{$ex.Name}} <span class="solved-mark">✓ solved</span></h2>
+                <h2 class="ex-name">{{$ex.Label}} <span class="solved-mark">✓ solved</span></h2>
                 <div class="ex-grid">
                     <div class="ex-col">
                         <div class="box instructions">
@@ -49,7 +49,7 @@
                     <div class="ex-col editor-col">
                         <div class="box editor" data-name="{{$ex.Name}}">
                             <div class="bar tabs">
-                                {{if $ex.Main}}<button class="tab" data-tab="main">main.go</button>{{end}}
+                                {{if $ex.Main}}<button class="tab" data-tab="main">{{$ex.MainFile}}</button>{{end}}
                                 <button class="tab is-on" data-tab="code">{{$ex.File}}</button>
                             </div>
                             <div class="files">
@@ -77,9 +77,9 @@
                 <p class="label end-count">LEVEL {{printf "%02d" .Level.Number}} · <b>0</b> / {{len .Level.Exercises}} SOLVED</p>
                 <h2>Level cleared? <i>Exit 0.</i></h2>
                 {{if .HasNext}}
-                <a href="/level/{{.Next}}" class="start leave">Next level <span>→</span></a>
+                <a href="{{.Track.LevelURL .Next}}" class="start leave">Next level <span>→</span></a>
                 {{else}}
-                <a href="/exercises" class="start leave">Back to the levels <span>→</span></a>
+                <a href="{{.Track.LevelsURL}}" class="start leave">Back to the levels <span>→</span></a>
                 {{end}}
             </div>
         </section>
