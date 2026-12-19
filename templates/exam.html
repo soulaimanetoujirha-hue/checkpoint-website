@@ -12,8 +12,8 @@
     <button class="menu-btn" aria-label="Menu"><span></span><span></span><span></span></button>
     <nav class="menu">
         <a href="/" style="--n: 1">Home</a>
-        <a href="/exercises" style="--n: 2">Levels</a>
-        <a href="/exam" style="--n: 3">Exams</a>
+        <a href="{{.Track.LevelsURL}}" style="--n: 2">Levels</a>
+        <a href="{{.Track.ExamURL}}" style="--n: 3">Exams</a>
         <form method="post" action="/logout" style="--n: 4"><button class="menu-link">Log out <small>{{.User}}</small></button></form>
     </nav>
     <div class="curtain"></div>
@@ -21,17 +21,17 @@
     <main class="pages" data-user="{{.User}}">
     {{if .Active}}
         {{$ex := .Current}}
-        <section class="page exercise exam-run" data-name="{{$ex.Name}}" data-exam="{{.Exam.ID}}" data-run-url="/exam/submit">
+        <section class="page exercise exam-run" data-name="{{$ex.Name}}" data-lang="{{$ex.Lang}}" data-exam="{{.Exam.ID}}" data-run-url="{{.Track.ExamURL}}/submit">
             <div class="inner">
                 <header class="exam-head">
-                    <h2 class="ex-name">{{$ex.Name}}</h2>
+                    <h2 class="ex-name">{{$ex.Label}}</h2>
                     <p class="exam-info">
                         <span>LEVEL <b>{{printf "%02d" .Exam.Level}}</b></span>
-                        <span><b>{{.Exam.Score}}</b> / {{.MaxScore}} PTS</span>
+                        <span><b>{{.Exam.Score}}</b> / {{.Track.MaxScore}} PTS</span>
                         <span>TRIES <b>{{.Exam.Tries}}</b></span>
                         <span class="timer" data-ends="{{.Exam.Ends.UnixMilli}}">--:--:--</span>
                     </p>
-                    <form method="post" action="/exam/stop" class="give-up"><button>Give up</button></form>
+                    <form method="post" action="{{.Track.ExamURL}}/stop" class="give-up"><button>Give up</button></form>
                 </header>
                 <div class="ex-grid">
                     <div class="ex-col">
@@ -52,7 +52,7 @@
                     <div class="ex-col editor-col">
                         <div class="box editor" data-name="{{$ex.Name}}">
                             <div class="bar tabs">
-                                {{if $ex.Main}}<button class="tab" data-tab="main">main.go</button>{{end}}
+                                {{if $ex.Main}}<button class="tab" data-tab="main">{{$ex.MainFile}}</button>{{end}}
                                 <button class="tab is-on" data-tab="code">{{$ex.File}}</button>
                             </div>
                             <div class="files">
@@ -75,9 +75,9 @@
     {{else}}
         <section class="hero exam-start">
             <div class="hero-text">
-                <h1 style="--n: 1">The exam.</h1>
+                <h1 style="--n: 1">The {{.Track.Name}} exam.</h1>
                 <p class="line" style="--n: 2">{{.Duration}}. One random exercise per level. Pass it to climb, fail it and try again. No hints, no Claude.</p>
-                <form method="post" action="/exam/start" style="--n: 3">
+                <form method="post" action="{{.Track.ExamURL}}/start" style="--n: 3">
                     <button class="start">Start the exam <span>→</span></button>
                 </form>
                 {{if .History}}
