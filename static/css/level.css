@@ -644,7 +644,7 @@ body.leaving .curtain {
     font-size: .82rem;
     line-height: 1.5;
     white-space: pre-wrap;
-    word-break: break-all;
+    overflow-wrap: anywhere;
 }
 
 .r-error {
@@ -702,6 +702,7 @@ body.leaving .curtain {
 
 .file.go,
 .subject code.language-go,
+.subject code.language-js,
 .code-wrap .hl {
     color: #e6ebee;
 }
