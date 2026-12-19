@@ -1,0 +1,27 @@
+{{define "head"}}
+    <link rel="stylesheet" href="/static/css/start.css">
+    <script src="/static/js/start.js" defer></script>
+{{end}}
+
+{{define "content"}}
+    <main class="choose">
+        <a class="back" href="/" style="--n: 1">← Exit Zero</a>
+        <p class="label" style="--n: 1">PICK YOUR CHECKPOINT</p>
+
+        <div class="tracks">
+            <a class="track" href="/exercises" style="--n: 2">
+                <span class="t-name">Go</span>
+                <span class="t-info">{{.Go.Total}} exercises · {{len .Go.Levels}} levels</span>
+                <span class="t-go">Start <i>→</i></span>
+            </a>
+            <span class="divider" style="--n: 3"></span>
+            <a class="track" href="/js" style="--n: 4">
+                <span class="t-name">JS</span>
+                <span class="t-info">{{.JS.Total}} exercises · {{len .JS.Levels}} levels</span>
+                <span class="t-go">Start <i>→</i></span>
+            </a>
+        </div>
+
+        <p class="made" style="--n: 5">Made by Soul · 2026</p>
+    </main>
+{{end}}
