@@ -117,17 +117,6 @@ func testLabel(main string) string {
 	return strings.Join(lines, "\n")
 }
 
-func findExercise(name string) (Exercise, bool) {
-	for _, level := range levels {
-		for _, ex := range level.Exercises {
-			if ex.Name == name {
-				return ex, true
-			}
-		}
-	}
-	return Exercise{}, false
-}
-
 func runHandler(w http.ResponseWriter, r *http.Request) {
 	var req runRequest
 	r.Body = http.MaxBytesReader(w, r.Body, 64*1024)
@@ -179,6 +168,9 @@ func runTests(ex Exercise, code string) runResponse {
 }
 
 func runLocal(ex Exercise, code string) runResponse {
+	if ex.Lang() == "js" {
+		return runJS(ex, code)
+	}
 	result := runResponse{Total: len(ex.Tests)}
 	if msg := checkImports(ex, code); msg != "" {
 		result.Error = msg
