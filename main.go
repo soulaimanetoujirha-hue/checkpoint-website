@@ -26,9 +26,11 @@ func main() {
 
 	// read all levels and exercises ONCE, when the server starts
 	var err error
-	levels, err = loadLevels("data/levels.json")
-	if err != nil {
-		log.Fatal("could not load levels: ", err)
+	if goTrack.Levels, err = loadLevels("data/levels.json"); err != nil {
+		log.Fatal("could not load the Go levels: ", err)
+	}
+	if jsTrack.Levels, err = loadLevels("data/js.json"); err != nil {
+		log.Fatal("could not load the JS levels: ", err)
 	}
 
 	dbPath := os.Getenv("EXITZERO_DB")
@@ -44,24 +46,31 @@ func main() {
 	}
 	startBackups(backupDir, config.BackupKeep)
 
-	static := http.StripPrefix("/static/", http.FileServer(http.Dir("static")))
-	http.Handle("/static/", noCache(static))
-	http.HandleFunc("/", homeHandler)
-	http.HandleFunc("/exercises", exercisesHandler)
-	http.HandleFunc("GET /level/{n}", levelHandler)
-	http.HandleFunc("POST /run", runHandler)
-	http.HandleFunc("/login", loginHandler)
-	http.HandleFunc("/signup", signupHandler)
-	http.HandleFunc("POST /logout", logoutHandler)
-	http.HandleFunc("GET /api/progress", progressHandler)
-	http.HandleFunc("GET /exam", examHandler)
-	http.HandleFunc("POST /exam/start", examStartHandler)
-	http.HandleFunc("POST /exam/stop", examStopHandler)
-	http.HandleFunc("POST /exam/submit", examSubmitHandler)
-	http.HandleFunc("POST /api/code", codeHandler)
-
 	log.Printf("Server running on http://localhost%s", port)
-	if err := http.ListenAndServe(port, nil); err != nil {
+	if err := http.ListenAndServe(port, routes()); err != nil {
 		log.Fatal(err)
 	}
+}
+
+func routes() *http.ServeMux {
+	mux := http.NewServeMux()
+	static := http.StripPrefix("/static/", http.FileServer(http.Dir("static")))
+	mux.Handle("/static/", noCache(static))
+	mux.HandleFunc("/", homeHandler)
+	mux.HandleFunc("GET /start", pageHandler("start", startData))
+	for _, t := range tracks {
+		mux.HandleFunc("GET "+t.LevelsURL(), levelsHandler(t))
+		mux.HandleFunc("GET "+t.LevelPattern(), levelHandler(t))
+		mux.HandleFunc("GET "+t.ExamURL(), examHandler(t))
+		mux.HandleFunc("POST "+t.ExamURL()+"/start", examStartHandler(t))
+		mux.HandleFunc("POST "+t.ExamURL()+"/stop", examStopHandler(t))
+		mux.HandleFunc("POST "+t.ExamURL()+"/submit", examSubmitHandler(t))
+	}
+	mux.HandleFunc("POST /run", runHandler)
+	mux.HandleFunc("/login", loginHandler)
+	mux.HandleFunc("/signup", signupHandler)
+	mux.HandleFunc("POST /logout", logoutHandler)
+	mux.HandleFunc("GET /api/progress", progressHandler)
+	mux.HandleFunc("POST /api/code", codeHandler)
+	return mux
 }
