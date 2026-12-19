@@ -60,8 +60,9 @@
 
         for (let i = colors.length - 1; i >= 0; i--) {
             const pulse = (Math.sin(t * 0.9 - i * 0.7) + 1) / 2;
-            const warm = Math.pow(pulse, 6) * 0.22;
-            const light = 0.94 + pulse * 0.1;
+            const calm = 1 - Math.min(1, cover);
+            const warm = Math.pow(pulse, 6) * 0.22 * calm;
+            const light = 1 + (pulse * 0.1 - 0.06) * calm;
             const c = colors[i].map((v, j) => Math.round(Math.min(255, (v * (1 - warm) + glow[j] * warm) * light)));
 
             ctx.beginPath();
