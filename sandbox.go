@@ -80,7 +80,7 @@ func (l *limiter) start(key string) bool {
 			kept = append(kept, t)
 		}
 	}
-	if len(kept) >= runsPerMinute {
+	if config.Sandbox == "docker" && len(kept) >= runsPerMinute {
 		l.recent[key] = kept
 		return false
 	}
