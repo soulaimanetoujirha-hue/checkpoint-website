@@ -29,7 +29,7 @@
 
                             <div class="progress-card">
                                 <p class="pc-level">Level: {{printf "%02d" $level.Number}}</p>
-                                {{if $level.Exercises}}<a class="pc-open" href="/level/{{$level.Number}}">→</a>{{end}}
+                                {{if $level.Exercises}}<a class="pc-open" href="{{$.Track.LevelURL $level.Number}}">→</a>{{end}}
                                 <p class="pc-percent">0%</p>
                             </div>
 
@@ -41,7 +41,7 @@
                                 <p class="levelsCard">Level: {{printf "%02d" $level.Number}}</p>
                                 <ul class="names">
                                     {{range $j, $exercise := $level.Exercises}}
-                                        {{if lt $j 5}}<li class="exerciseName" data-name="{{$exercise.Name}}">{{$exercise.Name}}</li>{{end}}
+                                        {{if lt $j 5}}<li class="exerciseName" data-name="{{$exercise.Name}}">{{$exercise.Label}}</li>{{end}}
                                     {{else}}
                                         <li class="soon">coming soon</li>
                                     {{end}}
