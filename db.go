@@ -33,6 +33,7 @@ CREATE TABLE IF NOT EXISTS progress (
 CREATE TABLE IF NOT EXISTS exams (
 	id       INTEGER PRIMARY KEY,
 	user_id  INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+	track    TEXT NOT NULL DEFAULT 'go',
 	started  TIMESTAMP NOT NULL,
 	ends     TIMESTAMP NOT NULL,
 	level    INTEGER NOT NULL DEFAULT 1,
@@ -53,7 +54,29 @@ func openDB(path string) error {
 		return err
 	}
 	db.SetMaxOpenConns(1)
-	_, err = db.Exec(schema)
+	if _, err = db.Exec(schema); err != nil {
+		return err
+	}
+	return addColumn("exams", "track", `TEXT NOT NULL DEFAULT 'go'`)
+}
+
+func addColumn(table, column, definition string) error {
+	rows, err := db.Query(`SELECT name FROM pragma_table_info(?)`, table)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			return err
+		}
+		if name == column {
+			return nil
+		}
+	}
+	rows.Close()
+	_, err = db.Exec(`ALTER TABLE ` + table + ` ADD COLUMN ` + column + ` ` + definition)
 	return err
 }
 
