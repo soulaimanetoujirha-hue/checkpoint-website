@@ -1,6 +1,8 @@
 # Exit Zero
 
-A training site for the Go checkpoints at Grit:lab (01-edu).
+[![tests](https://github.com/soulaimanetoujirha-hue/checkpoint-website/actions/workflows/ci.yml/badge.svg)](https://github.com/soulaimanetoujirha-hue/checkpoint-website/actions/workflows/ci.yml)
+
+A training site for the Go and JavaScript checkpoints at grit:lab (01-edu).
 
 I made it because I wanted one place to open an exercise, write the code, press run and know right away if it would pass, graded the same way the real checkpoint grades it. The name comes from the goal of every exercise: the program runs, prints exactly the right thing and exits with code 0.
 
@@ -10,10 +12,11 @@ I made it because I wanted one place to open an exercise, write the code, press 
 
 The exercises and tests are built to be as close as possible to what you get in the real checkpoint, so you can prepare well. They are not an exact copy: in the exam the test files can be a little different, so read the subject carefully and test your own edge cases too.
 
-- 61 exercises in 10 levels, from `only1` to `brainfuck`, the ones you meet in the checkpoints.
+- **Go:** 61 exercises in 10 levels, from `only1` to `brainfuck`.
+- **JavaScript:** 30 exercises in 10 levels, from `even-sum` to `zoo-race`. It starts with loops and numbers, then objects, deep copies, Proxies and promises at the end. The tests call your function and compare what it returns, like the real grader.
 - Each exercise has its subject, a starter file and real tests. **Run tests** compiles your code and compares the output byte by byte, newlines included.
-- The exam rules are checked: you print with `z01.PrintRune`, and you can only import `os` and `github.com/01-edu/z01` (plus `strings`, `unicode` or `math` in the few exercises that allow them).
-- An exam mode: 3 hours, one random exercise per level, and you keep climbing as long as you pass.
+- The exam rules are checked. In Go you print with `z01.PrintRune`, and you can only import `os` and `github.com/01-edu/z01` (plus `strings`, `unicode` or `math` in the few exercises that allow them). In JavaScript, the exercises that say no loops refuse `for`, `while` and `do`.
+- An exam mode for each checkpoint: 3 hours, one random exercise per level, and you keep climbing as long as you pass.
 - Accounts, so your code and the exercises you solved are saved.
 - **Ask Claude** copies the subject, your code and the failing test, so you can ask Claude for a hint instead of the answer.
 
@@ -37,7 +40,7 @@ docker compose up --build
 
 Open http://localhost:8000 and sign up. Your account lives in a Docker volume, so it is still there the next time you start it. Friends on the same network can open it from their own computer with your computer's IP, for example `http://192.168.1.20:8000`.
 
-Without Docker you need Go 1.27, then run `go run .` in the project folder.
+Without Docker you need Go 1.27 (and Node.js for the JavaScript exercises), then run `go run .` in the project folder.
 
 ## How it is built
 
@@ -51,12 +54,22 @@ Without Docker you need Go 1.27, then run `go run .` in the project folder.
 |---|---|
 | `main.go` | starts the server and lists the routes |
 | `handlers.go` | the home, levels and level pages |
-| `runner.go` | builds the code and runs the tests |
+| `runner.go` | builds the Go code and runs the tests |
+| `jsrunner.go` | runs the JavaScript code with Node and compares the returned values |
 | `sandbox.go` | runs the tests in a throwaway container, and the limits per user |
 | `auth.go`, `db.go` | accounts, sessions and saved progress |
 | `exam.go` | the exam mode |
 | `backup.go` | the daily copy of the database |
-| `data/levels.json` | the 61 exercises with their subjects and tests |
+| `data/levels.json`, `data/js.json` | the Go and JavaScript exercises with their subjects and tests |
+| `*_test.go` | the tests of the site itself |
+
+## Tests
+
+```bash
+go test ./...
+```
+
+Every exercise has a working solution saved next to its tests. The tests run all 91 solutions and check that they pass, then run every starter file and check that it fails, so a broken test can't hide. They also check the import and loop rules, timeouts, the error messages, sign up and log in, and a full JavaScript exam from level 1 to 100%. GitHub Actions runs them on every push, together with `gofmt`, `go vet` and the Docker build.
 
 ## Settings
 
