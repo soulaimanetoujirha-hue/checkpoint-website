@@ -6,6 +6,9 @@ COPY *.go ./
 RUN CGO_ENABLED=0 go build -o /exitzero .
 
 FROM golang:1.27-alpine AS app
+COPY --from=node:24-alpine /usr/local/bin/node /usr/local/bin/node
+COPY --from=node:24-alpine /usr/lib/libstdc++.so.6 /usr/lib/libgcc_s.so.1 /usr/lib/
+RUN node --version
 RUN adduser -D -u 10001 student
 WORKDIR /app
 COPY --from=build /exitzero ./exitzero
